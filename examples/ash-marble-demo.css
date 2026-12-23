@@ -103,7 +103,7 @@
   }
 
   @supports (color: light-dark(white, black)) {
-    :root:not([data-palette="ash-marble"]) {
+    :root:not([data-palette="ash-marble"]):not([data-palette="warm-linen"]) {
       --page: light-dark(#c3ccb6, #0d0d0d);
       --surface-1: light-dark(#d8dfcf, #1a1a19);
       --surface-2: light-dark(#b8c2ab, #262624);

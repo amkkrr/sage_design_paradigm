@@ -95,7 +95,8 @@ def validate(repo: Path, baseline_ref: str) -> None:
     base_path = repo / "tokens/design-tokens.json"
     basic = json.loads(base_path.read_text(encoding="utf-8"))
     ash = json.loads((repo / "tokens/ash-marble.json").read_text(encoding="utf-8"))
-    require(basic["version"] == ash["version"] == "1.1.0", "Version mismatch")
+    warm = json.loads((repo / "tokens/warm-linen.json").read_text(encoding="utf-8"))
+    require(basic["version"] == ash["version"] == warm["version"] == "1.2.0", "Version mismatch")
     result = subprocess.run(["git", "-C", str(repo), "show", baseline_ref + ":tokens/design-tokens.json"], capture_output=True, text=True)
     require(result.returncode == 0, "Original baseline commit unavailable; use a full clone or --baseline-ref with the original v1.0.0 ref")
     original = json.loads(result.stdout)
@@ -141,6 +142,77 @@ def validate(repo: Path, baseline_ref: str) -> None:
         for name in ["page", "surface-1", "surface-2", "ink-1", "ink-2", "ink-3", "grid", "axis", "hairline", "wash", "focus", "s1", "s2", "s3", "s4", "s5", "other"]:
             require(normalize(values[name]) == normalize(basic["colors"][mode][name]), f"Demo base token mismatch: {mode}.{name}")
     print("PASS: every overlay color/alias/ramp (including no-JS light fallback) and demo base CSS agrees with JSON")
+
+    wl_css = (repo / "examples/warm-linen.css").read_text(encoding="utf-8")
+    require("oklch(" not in wl_css.lower(), "warm-linen.css must keep hex/rgba baseline without bare oklch()")
+    require("color-mix(in oklch" not in wl_css.lower(), "Avoid color-mix(in oklch) with neutrals")
+    require("scrollbar-width: thin" not in wl_css, "Do not force scrollbar-width: thin on scrollable areas")
+    require("@media (prefers-contrast: more)" in wl_css, "Missing prefers-contrast: more scrollbar override")
+    require("@supports not (scrollbar-color: auto)" in wl_css, "Missing @supports not scrollbar fallback")
+    wl_shared = css_values(wl_css, ':root[data-palette="warm-linen"]')
+    for mode, selectors in [
+        ("light", [':root[data-palette="warm-linen"][data-resolved-theme="light"]', ':root[data-palette="warm-linen"]:not([data-resolved-theme])']),
+        ("dark", [':root[data-palette="warm-linen"][data-resolved-theme="dark"]', ':root[data-palette="warm-linen"]:not([data-resolved-theme="light"])']),
+    ]:
+        palette = warm[mode]
+        dc = warm["dataColors"][mode]
+        for sel in selectors:
+            values = wl_shared | css_values(wl_css, sel)
+            for name, color in palette.items():
+                require(normalize(values[name]) == normalize(color), f"Warm Linen CSS/token mismatch ({sel}): {name}")
+            for name in ["s1", "s2", "s3", "s4", "s5", "other"]:
+                require(normalize(values[name]) == normalize(dc[name]), f"Warm Linen data mismatch ({sel}): {name}")
+                require(values["data-" + name] == "var(--" + name + ")", f"Warm Linen data alias mismatch: {name}")
+            require(normalize(values["data-prior-period"]) == normalize(dc["priorPeriod"]), f"Warm Linen priorPeriod mismatch: {mode}")
+            require(normalize(values["data-prior-border"]) == normalize(dc["priorBorder"]), f"Warm Linen priorBorder mismatch: {mode}")
+            require(normalize(values["data-current-period"]) == normalize(dc["currentPeriod"]), f"Warm Linen currentPeriod mismatch: {mode}")
+            for ramp in ["seq", "heat"]:
+                require(len(dc[ramp]) == 8, f"Warm Linen {mode}.{ramp} must have 8 steps")
+                for idx, hex_val in enumerate(dc[ramp]):
+                    require(normalize(values[f"{ramp}-{idx}"]) == normalize(hex_val), f"Warm Linen ramp mismatch: {mode}.{ramp}-{idx}")
+        text_keys = ["ink-1", "ink-2", "ink-3", "primary", "focus", "good-text", "warning-text", "critical-text", "running", "advisory"]
+        if mode == "light":
+            text_keys.append("good")
+            text_keys.append("warning")
+        text_ratios = []
+        for key in text_keys:
+            for bg in ["page", "surface-1", "surface-2"]:
+                ratio = contrast(palette[key], palette[bg])
+                text_ratios.append(ratio)
+                require(ratio >= 4.5, f"Warm Linen text contrast failed: {mode}.{key} on {bg}: {ratio:.3f}")
+        require(contrast(palette["primary-foreground"], palette["primary"]) >= 4.5, f"Warm Linen primary-fg contrast failed: {mode}")
+        require(contrast(palette["role-tint-fg"], palette["role-tint"]) >= 4.5, f"Warm Linen role-tint-fg contrast failed: {mode}")
+        require(contrast(palette["accent-hero"], palette["page"]) >= 4.5, f"Warm Linen hero contrast failed: {mode}")
+        for key in ["critical", "scrollbar-thumb"]:
+            for bg in ["page", "surface-1", "surface-2"]:
+                ratio = contrast(palette[key], palette[bg])
+                require(ratio >= 3.0, f"Warm Linen non-text contrast failed: {mode}.{key} on {bg}: {ratio:.3f}")
+        if mode == "light":
+            require(contrast(palette["surface-2"], palette["surface-1"]) >= 1.15, "Warm Linen light track/card contrast < 1.15")
+            require(contrast(palette["axis"], palette["surface-1"]) >= 3.0, "Warm Linen light axis contrast < 3:1")
+            for name, hx in warm["readingAccents"]["inlineCode"]["light"].items():
+                if isinstance(hx, str) and hx.startswith("#"):
+                    for bg in ["page", "surface-1", "surface-2"]:
+                        require(contrast(hx, palette[bg]) >= 4.5, f"Warm Linen inlineCode.{name} contrast failed on {bg}")
+        bar_ratios = []
+        for series in ["s1", "s2", "s3", "s4", "s5", "other"]:
+            for bg in ["surface-1", "surface-2"]:
+                r = contrast(dc[series], palette[bg])
+                bar_ratios.append(r)
+                require(r >= 3.0, f"Warm Linen bar contrast failed: {mode}.{series} on {bg}: {r:.3f}")
+        require(contrast(dc["priorBorder"], palette["surface-1"]) >= 3.0, f"Warm Linen priorBorder vs card < 3:1: {mode}")
+        require(contrast(dc["priorBorder"], dc["priorPeriod"]) >= 3.0, f"Warm Linen priorBorder vs fill < 3:1: {mode}")
+        require(contrast(dc["currentPeriod"], dc["priorPeriod"]) >= 3.0, f"Warm Linen current vs prior fill < 3:1: {mode}")
+        for ramp in ["seq", "heat"]:
+            steps = dc[ramp]
+            require(normalize(steps[0]) == normalize(palette["surface-2"]), f"Warm Linen {mode}.{ramp}[0] must match surface-2")
+            lums = [luminance(c) for c in steps]
+            if mode == "light":
+                require(all(lums[i] > lums[i + 1] for i in range(len(lums) - 1)), f"Warm Linen light {ramp} must strictly decrease")
+            else:
+                require(all(lums[i] < lums[i + 1] for i in range(len(lums) - 1)), f"Warm Linen dark {ramp} must strictly increase")
+        require(contrast(dc["seq"][5], palette["surface-1"]) >= 3.0 and contrast(dc["seq"][5], dc["seq"][1]) >= 3.0, f"Warm Linen meter seq contrast failed: {mode}")
+        print(f"PASS: warm-linen {mode} tokens/CSS/bars/ramps; min text {min(text_ratios):.3f}:1, min bar/track {min(bar_ratios):.3f}:1")
 
     selector = ':root[data-palette="ash-marble"][data-resolved-theme="light"]'
     material = ash["material"]["marble"]
@@ -243,6 +315,7 @@ def validate(repo: Path, baseline_ref: str) -> None:
     require(not any(pattern in js for pattern in [".innerHTML", "insertAdjacentHTML", "eval(", "fetch(", "XMLHttpRequest"]), "Unexpected unsafe DOM/network API in demo")
     require("演示数据" in html and "fallback" in html and "scope=\"col\"" in html, "Demo evidence/data/table boundary missing")
     require('<meta name="text-scale" content="scale">' in html and '<meta name="color-scheme" content="light dark">' in html, "Missing text-scale or color-scheme meta tag")
+    require('data-palette="warm-linen"' in html and 'href="warm-linen.css"' in html, "Demo must default to warm-linen and link warm-linen.css")
     require('role="toolbar"' in html and 'focusgroup="toolbar wrap"' in html, "Missing composite toolbar semantics")
     paradigm = (repo / "docs/DESIGN_PARADIGM.md").read_text(encoding="utf-8")
     require(re.findall(r"^## (\d+)\.", paradigm, re.M) == [str(i) for i in range(1, 16)], "Baseline 15-section coverage changed")

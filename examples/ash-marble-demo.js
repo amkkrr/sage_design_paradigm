@@ -5,13 +5,13 @@
   const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
   const forcedColors = window.matchMedia("(forced-colors: active)");
   const choices = {
-    palette: ["sage", "ash-marble"],
+    palette: ["warm-linen", "ash-marble", "sage"],
     mode: ["auto", "light", "dark"],
     tone: ["pale", "gray"],
     material: ["marble", "flat"]
   };
-  const defaults = { palette: "ash-marble", mode: "auto", tone: "pale", material: "marble" };
-  const labels = { sage: "Sage", "ash-marble": "Ash Marble", auto: "自动", light: "浅色", dark: "深色", pale: "苍白", gray: "苍灰", marble: "石纹", flat: "纯色" };
+  const defaults = { palette: "warm-linen", mode: "auto", tone: "pale", material: "marble" };
+  const labels = { "warm-linen": "Warm Linen", sage: "Sage（旧版）", "ash-marble": "Ash Marble", auto: "自动", light: "浅色", dark: "深色", pale: "苍白", gray: "苍灰", marble: "石纹", flat: "纯色" };
   const key = dimension => "sage-ash-marble-demo:" + dimension;
   let storageAvailable = true;
   const state = {};
@@ -58,7 +58,18 @@
     const next = choices.mode[(choices.mode.indexOf(state.mode) + 1) % choices.mode.length];
     modeButton.textContent = "主题：" + labels[state.mode];
     modeButton.setAttribute("aria-label", "主题模式：" + labels[state.mode] + "，当前" + labels[resolved] + "；切换为" + labels[next]);
-    const detail = forcedColors.matches ? "强制颜色模式，浅色调和石纹停用" : activeAsh ? labels[state.tone] + " · " + labels[state.material] : (resolved === "dark" ? "沿用 Sage 深色，石纹禁用" : "原 Sage 浅色，石纹禁用");
+    let detail;
+    if (forcedColors.matches) {
+      detail = "强制颜色模式，浅色调和石纹停用";
+    } else if (activeAsh) {
+      detail = labels[state.tone] + " · " + labels[state.material];
+    } else if (state.palette === "warm-linen") {
+      detail = resolved === "dark" ? "近黑画布 + 鼠尾草暗色角色色，石纹禁用" : "柔光暖纸 + ≤10% 鼠尾草角色色，石纹禁用";
+    } else if (resolved === "dark") {
+      detail = "沿用 Sage 深色，石纹禁用";
+    } else {
+      detail = "旧版豆沙绿浅色（已淘汰，仅保留兼容），石纹禁用";
+    }
     document.getElementById("display-status").textContent = labels[state.palette] + " · " + labels[state.mode] + "（" + labels[resolved] + "） · " + detail + (storageAvailable ? "" : " · 存储不可用，仅当前页面生效");
   }
 

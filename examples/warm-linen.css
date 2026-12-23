@@ -1,0 +1,418 @@
+/* Recommended Warm Linen Sage preset recipe (v1.2.0), NOT an implemented component library.
+   Apply data-palette="warm-linen" and data-resolved-theme="light"|"dark" to <html>.
+   If JS does not run, CSS falls back to prefers-color-scheme.
+   Uses hex/rgba baselines for universal browser compatibility; font files are not bundled. */
+
+@layer base, theme, components, utilities;
+
+@layer theme {
+  :root[data-palette="warm-linen"] {
+    font-family: "Space Grotesk", "Noto Sans SC", "Noto Sans CJK SC",
+      "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size-adjust: from-font;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-modal: 12px;
+    --radius-pill: 999px;
+    --scrollbar-track: transparent;
+    accent-color: var(--primary);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  @supports not (font-size-adjust: from-font) {
+    :root[data-palette="warm-linen"] body {
+      line-height: 1.5;
+    }
+  }
+
+  :root[data-palette="warm-linen"][data-resolved-theme="light"] {
+    --page: #efede7;
+    --surface-1: #f7f6f2;
+    --surface-2: #e6e4dc;
+    --accent: #e2e0d7;
+    --ink-1: #1b1f1d;
+    --ink-2: #363e39;
+    --ink-3: #565e59;
+    --grid: #d8d5cb;
+    --axis: #78766e;
+    --hairline: rgba(24, 30, 26, .10);
+    --wash: rgba(24, 30, 26, .05);
+    --focus: #336447;
+    --primary: #2d583e;
+    --primary-foreground: #f7f6f2;
+    --role-tint: #dfe8e1;
+    --role-tint-fg: #142d26;
+    --role-tint-border: rgba(168, 190, 175, .45);
+    --accent-hero: #2d583e;
+    --accent-secondary: #363e39;
+    --scrollbar-thumb: #73726b;
+    --good: #166534;
+    --good-text: #166534;
+    --warning: #8a5600;
+    --warning-text: #8a5600;
+    --critical: #c43232;
+    --critical-text: #b22929;
+    --running: #4e49a3;
+    --advisory: #0369a1;
+    --edge-hi: rgba(255, 255, 255, .72);
+    --glass-mix: 78%;
+    --inline-code-terracotta: #802913;
+    --inline-code-plum: #5b3275;
+    --s1: #2f6690;
+    --s2: #b85028;
+    --s3: #1f7268;
+    --s4: #946200;
+    --s5: #9b4368;
+    --other: #6d7068;
+    --data-s1: var(--s1);
+    --data-s2: var(--s2);
+    --data-s3: var(--s3);
+    --data-s4: var(--s4);
+    --data-s5: var(--s5);
+    --data-other: var(--other);
+    --data-prior-period: #d9d6cd;
+    --data-prior-border: #66645c;
+    --data-current-period: #2f6690;
+    --seq-0: #e6e4dc;
+    --seq-1: #d5e1ea;
+    --seq-2: #b6cee0;
+    --seq-3: #8eb3ce;
+    --seq-4: #5e90b5;
+    --seq-5: #2f6690;
+    --seq-6: #234e70;
+    --seq-7: #18374f;
+    --heat-0: #e6e4dc;
+    --heat-1: #d2e2da;
+    --heat-2: #b1cfc1;
+    --heat-3: #88b5a1;
+    --heat-4: #5f977f;
+    --heat-5: #387059;
+    --heat-6: #285341;
+    --heat-7: #1a392c;
+  }
+
+  :root[data-palette="warm-linen"][data-resolved-theme="dark"] {
+    --page: #0d0d0d;
+    --surface-1: #1a1a19;
+    --surface-2: #262624;
+    --accent: #262624;
+    --ink-1: #ffffff;
+    --ink-2: #c3c2b7;
+    --ink-3: #93918b;
+    --grid: #2c2c2a;
+    --axis: #5c5b55;
+    --hairline: rgba(255, 255, 255, .10);
+    --wash: rgba(255, 255, 255, .06);
+    --focus: #7cb48a;
+    --primary: #93c69d;
+    --primary-foreground: #0d0d0d;
+    --role-tint: #2a3932;
+    --role-tint-fg: #ffffff;
+    --role-tint-border: rgba(79, 99, 88, .35);
+    --accent-hero: #93c69d;
+    --accent-secondary: #c3c2b7;
+    --scrollbar-thumb: #767672;
+    --good: #4ade80;
+    --good-text: #4ade80;
+    --warning: #fbbf24;
+    --warning-text: #fbbf24;
+    --critical: #d03b3b;
+    --critical-text: #f87171;
+    --running: #ada4f9;
+    --advisory: #38bdf8;
+    --edge-hi: rgba(255, 255, 255, .05);
+    --glass-mix: 72%;
+    --inline-code-terracotta: #f0a78e;
+    --inline-code-plum: #c5a7e8;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --s3: #199e70;
+    --s4: #c98500;
+    --s5: #d55181;
+    --other: #7a7a76;
+    --data-s1: var(--s1);
+    --data-s2: var(--s2);
+    --data-s3: var(--s3);
+    --data-s4: var(--s4);
+    --data-s5: var(--s5);
+    --data-other: var(--other);
+    --data-prior-period: #262624;
+    --data-prior-border: #898781;
+    --data-current-period: #3987e5;
+    --seq-0: #262624;
+    --seq-1: #0d366b;
+    --seq-2: #104281;
+    --seq-3: #184f95;
+    --seq-4: #1c5cab;
+    --seq-5: #3987e5;
+    --seq-6: #5598e7;
+    --seq-7: #9ec5f4;
+    --heat-0: #262624;
+    --heat-1: #293b4b;
+    --heat-2: #3e5366;
+    --heat-3: #536c80;
+    --heat-4: #68849b;
+    --heat-5: #7e9db5;
+    --heat-6: #94b6cf;
+    --heat-7: #abcfe9;
+  }
+
+  /* No-JS fallback: honor system light mode when data-resolved-theme is absent. */
+  @media (prefers-color-scheme: light) {
+    :root[data-palette="warm-linen"]:not([data-resolved-theme]) {
+      --page: #efede7;
+      --surface-1: #f7f6f2;
+      --surface-2: #e6e4dc;
+      --accent: #e2e0d7;
+      --ink-1: #1b1f1d;
+      --ink-2: #363e39;
+      --ink-3: #565e59;
+      --grid: #d8d5cb;
+      --axis: #78766e;
+      --hairline: rgba(24, 30, 26, .10);
+      --wash: rgba(24, 30, 26, .05);
+      --focus: #336447;
+      --primary: #2d583e;
+      --primary-foreground: #f7f6f2;
+      --role-tint: #dfe8e1;
+      --role-tint-fg: #142d26;
+      --role-tint-border: rgba(168, 190, 175, .45);
+      --accent-hero: #2d583e;
+      --accent-secondary: #363e39;
+      --scrollbar-thumb: #73726b;
+      --good: #166534;
+      --good-text: #166534;
+      --warning: #8a5600;
+      --warning-text: #8a5600;
+      --critical: #c43232;
+      --critical-text: #b22929;
+      --running: #4e49a3;
+      --advisory: #0369a1;
+      --edge-hi: rgba(255, 255, 255, .72);
+      --glass-mix: 78%;
+      --inline-code-terracotta: #802913;
+      --inline-code-plum: #5b3275;
+      --s1: #2f6690;
+      --s2: #b85028;
+      --s3: #1f7268;
+      --s4: #946200;
+      --s5: #9b4368;
+      --other: #6d7068;
+      --data-s1: var(--s1);
+      --data-s2: var(--s2);
+      --data-s3: var(--s3);
+      --data-s4: var(--s4);
+      --data-s5: var(--s5);
+      --data-other: var(--other);
+      --data-prior-period: #d9d6cd;
+      --data-prior-border: #66645c;
+      --data-current-period: #2f6690;
+      --seq-0: #e6e4dc;
+      --seq-1: #d5e1ea;
+      --seq-2: #b6cee0;
+      --seq-3: #8eb3ce;
+      --seq-4: #5e90b5;
+      --seq-5: #2f6690;
+      --seq-6: #234e70;
+      --seq-7: #18374f;
+      --heat-0: #e6e4dc;
+      --heat-1: #d2e2da;
+      --heat-2: #b1cfc1;
+      --heat-3: #88b5a1;
+      --heat-4: #5f977f;
+      --heat-5: #387059;
+      --heat-6: #285341;
+      --heat-7: #1a392c;
+    }
+  }
+
+  /* No-JS fallback: honor system dark mode when data-resolved-theme is not light. */
+  @media (prefers-color-scheme: dark) {
+    :root[data-palette="warm-linen"]:not([data-resolved-theme="light"]) {
+      --page: #0d0d0d;
+      --surface-1: #1a1a19;
+      --surface-2: #262624;
+      --accent: #262624;
+      --ink-1: #ffffff;
+      --ink-2: #c3c2b7;
+      --ink-3: #93918b;
+      --grid: #2c2c2a;
+      --axis: #5c5b55;
+      --hairline: rgba(255, 255, 255, .10);
+      --wash: rgba(255, 255, 255, .06);
+      --focus: #7cb48a;
+      --primary: #93c69d;
+      --primary-foreground: #0d0d0d;
+      --role-tint: #2a3932;
+      --role-tint-fg: #ffffff;
+      --role-tint-border: rgba(79, 99, 88, .35);
+      --accent-hero: #93c69d;
+      --accent-secondary: #c3c2b7;
+      --scrollbar-thumb: #767672;
+      --good: #4ade80;
+      --good-text: #4ade80;
+      --warning: #fbbf24;
+      --warning-text: #fbbf24;
+      --critical: #d03b3b;
+      --critical-text: #f87171;
+      --running: #ada4f9;
+      --advisory: #38bdf8;
+      --edge-hi: rgba(255, 255, 255, .05);
+      --glass-mix: 72%;
+      --inline-code-terracotta: #f0a78e;
+      --inline-code-plum: #c5a7e8;
+      --s1: #3987e5;
+      --s2: #d95926;
+      --s3: #199e70;
+      --s4: #c98500;
+      --s5: #d55181;
+      --other: #7a7a76;
+      --data-s1: var(--s1);
+      --data-s2: var(--s2);
+      --data-s3: var(--s3);
+      --data-s4: var(--s4);
+      --data-s5: var(--s5);
+      --data-other: var(--other);
+      --data-prior-period: #262624;
+      --data-prior-border: #898781;
+      --data-current-period: #3987e5;
+      --seq-0: #262624;
+      --seq-1: #0d366b;
+      --seq-2: #104281;
+      --seq-3: #184f95;
+      --seq-4: #1c5cab;
+      --seq-5: #3987e5;
+      --seq-6: #5598e7;
+      --seq-7: #9ec5f4;
+      --heat-0: #262624;
+      --heat-1: #293b4b;
+      --heat-2: #3e5366;
+      --heat-3: #536c80;
+      --heat-4: #68849b;
+      --heat-5: #7e9db5;
+      --heat-6: #94b6cf;
+      --heat-7: #abcfe9;
+    }
+  }
+
+  /* High-contrast scrollbar overrides (adapt-scrollbar-to-contrast-preferences). */
+  @media (prefers-contrast: more) {
+    :root[data-palette="warm-linen"][data-resolved-theme="light"] {
+      --scrollbar-thumb: #000000;
+      --scrollbar-track: #ffffff;
+    }
+
+    :root[data-palette="warm-linen"][data-resolved-theme="dark"] {
+      --scrollbar-thumb: #ffffff;
+      --scrollbar-track: #000000;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root[data-palette="warm-linen"]:not([data-resolved-theme]) {
+        --scrollbar-thumb: #000000;
+        --scrollbar-track: #ffffff;
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root[data-palette="warm-linen"]:not([data-resolved-theme="light"]) {
+        --scrollbar-thumb: #ffffff;
+        --scrollbar-track: #000000;
+      }
+    }
+  }
+
+  /* Legacy WebKit scrollbar fallback gated cleanly by @supports not. */
+  @supports not (scrollbar-color: auto) {
+    :root[data-palette="warm-linen"] :is(.chart-scroll, .table-scroll) {
+      scrollbar-width: auto;
+    }
+
+    :root[data-palette="warm-linen"] :is(.chart-scroll, .table-scroll)::-webkit-scrollbar {
+      inline-size: 12px;
+      block-size: 12px;
+    }
+
+    :root[data-palette="warm-linen"] :is(.chart-scroll, .table-scroll)::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+    }
+
+    :root[data-palette="warm-linen"] :is(.chart-scroll, .table-scroll)::-webkit-scrollbar-track {
+      background: var(--scrollbar-track);
+    }
+  }
+}
+
+@layer components {
+  /* Single primary KPI uses sage role color for hierarchy, never as good/bad status. */
+  :root[data-palette="warm-linen"] .kpi--primary .kpi__value {
+    color: var(--accent-hero);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Optional opt-in flat quote/callout & subtle sage highlight primitives (zero side highlight bars). */
+  :root[data-palette="warm-linen"] .wl-role-tint {
+    background: var(--role-tint);
+    color: var(--role-tint-fg);
+    border: 1px solid var(--role-tint-border);
+    border-radius: var(--radius-lg);
+  }
+
+  :root[data-palette="warm-linen"] .wl-quote {
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    background: color-mix(in oklab, var(--surface-2) 55%, transparent);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+  }
+
+  :root[data-palette="warm-linen"] .wl-pill--tinted[aria-pressed="true"] {
+    background: color-mix(in oklab, var(--primary) 13%, var(--surface-1));
+    border-color: var(--primary);
+    color: var(--ink-1);
+  }
+
+  :root[data-palette="warm-linen"] .wl-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--hairline);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  :root[data-palette="warm-linen"] .wl-status-badge[data-tone="good"] {
+    color: var(--good-text);
+    background: color-mix(in oklab, var(--good) 12%, transparent);
+    border-color: color-mix(in oklab, var(--good) 35%, var(--hairline));
+  }
+
+  :root[data-palette="warm-linen"] .wl-status-badge[data-tone="warning"] {
+    color: var(--warning-text);
+    background: color-mix(in oklab, var(--warning) 13%, transparent);
+    border-color: color-mix(in oklab, var(--warning) 35%, var(--hairline));
+  }
+
+  :root[data-palette="warm-linen"] .wl-status-badge[data-tone="critical"] {
+    color: var(--critical-text);
+    background: color-mix(in oklab, var(--critical) 12%, transparent);
+    border-color: color-mix(in oklab, var(--critical) 35%, var(--hairline));
+  }
+}
+
+@layer utilities {
+  @media (forced-colors: active) {
+    :root[data-palette="warm-linen"] .kpi--primary .kpi__value {
+      color: CanvasText;
+    }
+
+    :root[data-palette="warm-linen"] :is(.wl-role-tint, .wl-quote, .wl-status-badge) {
+      background: Canvas;
+      color: CanvasText;
+      border-color: CanvasText;
+    }
+  }
+}

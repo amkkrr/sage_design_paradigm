@@ -1,6 +1,6 @@
 # Sage 通用设计范式
 
-> 版本：1.1.0（新增可选 Ash Marble 视觉扩展；原有核心值保持不变）。依据两份项目设计文档提取，不是重新审计来源源码，也不是宣称已有通用组件实现。
+> 版本：1.2.0（新增推荐默认 **Warm Linen** 浅色预设并淘汰原全画布豆沙绿 `#c3ccb6`；`tokens/design-tokens.json` `1.0.0` 历史基线除版本号外保持不变）。依据两份项目设计文档提取并吸收 `hermes-webui` 演进结论，不是宣称已有通用组件实现。
 >
 > **核心**：跨项目维持的设计语言。**默认**：可覆盖的起点，变更需说明。**可选**：按需求接入，不要求所有页面具备。**适配**：必须由业务项目确定。
 >
@@ -10,7 +10,7 @@
 
 **核心**：数据优先、紧凑但有层次、轻边框、低装饰、交互结果可解释。
 
-- 默认 Sage 浅色以鼠尾草绿画布和墨绿正文为识别特征；另有可选的 Ash Marble 苍白／苍灰浅色方案。深色沿用独立近黑色调色板，而非反转浅色。
+- 新项目默认浅色推荐 **Warm Linen**（柔光暖纸画布 + ≤10% 鼠尾草绿角色色，见 [WARM_LINEN.md](WARM_LINEN.md)）；另有冷灰白可选的 Ash Marble。原 `1.0.0` 全画布豆沙绿 `#c3ccb6` 已淘汰，仅保留历史兼容。深色沿用独立近黑色调色板，而非反转浅色。
 - 用数字建立首要层级，不用大型标题 banner 抢占首屏。
 - 页头、筛选和 KPI 直接置于画布，分析、图表和明细进入卡片。
 - 控件以中性色为主；分类色表达实体身份；语义色表达状态。三者不可混为一谈。
@@ -98,7 +98,7 @@ font-family: "Space Mono", "Noto Sans SC", "Noto Sans CJK SC",
 
 ## 5. 双主题与色彩语义
 
-### 基础 token
+### 历史基线 token（`1.0.0` 兼容保留；新项目默认见下方 Warm Linen）
 
 | Token | Light | Dark |
 |---|---|---|
@@ -113,6 +113,12 @@ font-family: "Space Mono", "Noto Sans SC", "Noto Sans CJK SC",
 | hairline | `rgba(20,28,22,.16)` | `rgba(255,255,255,.10)` |
 | wash | `rgba(20,28,22,.07)` | `rgba(255,255,255,.06)` |
 | focus | `#2a78d6` | `#3987e5` |
+
+### 推荐默认 Warm Linen 柔光暖纸（`1.2.0`）
+
+因原全画布豆沙绿 `#c3ccb6` 亮度偏暗、焦点环与部分语义色对比度不足且大屏易疲劳，`1.2.0` 新增独立的 [warm-linen.json](../tokens/warm-linen.json)、[使用规范](WARM_LINEN.md) 和 [CSS recipe](../examples/warm-linen.css) 作为新项目默认浅色预设。采用 **90% 中性暖纸（`#efede7` / `#f7f6f2` / `#e6e4dc`）+ ≤10% 鼠尾草角色色（`#2d583e` / `#336447` / `#dfe8e1`）**，补齐 AA 达标的 `good-text` / `warning-text` / `critical-text` 及可选 `running` / `advisory` 状态槽，并重新校准了暖纸图表分类色与连续色阶。
+
+当父容器为 `card` / `popover` 时，内部输入框应降回 `page` 底色、选中/悬停使用 `wash`/`accent` 或 `surface-2`，严禁与卡片同色坍塌。权威值使用 `hex`/`rgba`（避免裸 `oklch()` 兼容隐患及与中性色做 `color-mix(in oklch, ...)`）。
 
 ### 可选 Ash Marble 苍白／苍灰扩展
 
@@ -165,7 +171,7 @@ font-family: "Space Mono", "Noto Sans SC", "Noto Sans CJK SC",
 | Tooltip | radius6，padding8×10，surface-1/hairline，轻投影 |
 | 搜索弹层 | 默认宽300，padding10，radius8；输入高至少34，选项列表最高264 |
 
-圆角通常4–8px，微型标记允许1–3px；圆点、状态图标不受矩形圆角限制。真投影默认仅用于 tooltip 和选择弹层：`0 4px 16px rgba(0,0,0,.08)`；选中态的 `0 0 0 1px` 是描边，不是悬浮阴影。
+圆角通常4–8px，微型标记允许1–3px；圆点、状态图标不受矩形圆角限制。推荐将弹窗圆角（`radius-modal: 12px`）与真胶囊圆角（`radius-pill: 999px`）独立命名，避免用 `radius-full` 指代 `6px` 矩形按钮。筛选药丸区分两种激活语义：单选视图/桶过滤可用实心角色色，多选/带色点标签叠加过滤用约 `13%` 主色浅底 + `1px` 主色描边。折叠摘要 `<summary>` 应隐藏原生不一致三角，改用统一可旋转披露箭头（尊重 `prefers-reduced-motion`）。真投影默认仅用于 tooltip 和选择弹层：`0 4px 16px rgba(0,0,0,.08)`；选中态的 `0 0 0 1px` 是描边，不是悬浮阴影。移动吸顶/吸底 chrome 与短暂 Toast 抽屉可按 [WARM_LINEN.md](WARM_LINEN.md) 采用受限轻玻璃与顶边 `1px` 受光边，不得扩散至常规内容卡片。
 
 表格行高随内容、按钮和字体变化，不硬编码为34px或38px。分页大小、列数、附表高度由项目决定；长表格使用自己的横向滚动容器，而不是让整个页面溢出。
 
@@ -224,7 +230,7 @@ font-family: "Space Mono", "Noto Sans SC", "Noto Sans CJK SC",
 | 临时交互 | 弹层、tooltip、dialog | 与可分享查询条件分离 |
 | 假设状态 | 目标滑块、规划参数 | 不改变真实数据，不暗示已执行操作 |
 
-- 搜索输入与选择提交分离；输入法合成时不截获导航/提交快捷键。
+- 搜索输入与选择提交分离；输入法合成时不截获导航/提交快捷键（`Enter` / `Escape` 处理器首行应判断 `if (e.isComposing || e.keyCode === 229) return;` 以兼容 Safari `compositionend` 时序）。后台轮询或冷却倒计时在焦点位于可编辑输入控件内时须延迟整树重绘，不得销毁焦点节点与选区。
 - “清除筛选”“重置”“刷新”是不同动作，必须分别定义。
 - URL只记录有分享价值的字段；无效值安全回退。push/replace、后退恢复范围需明确。
 - 主题默认循环自动→浅色→深色→自动；`<head>` 声明 `<meta name="color-scheme" content="light dark">`，`:root` 默认 `color-scheme: light dark`，通过 `@media (prefers-color-scheme: dark)` 兜底配合 `light-dark()` 保证无 JS 时仍能跟随系统深浅色。使用项目独立的 localStorage key，自动模式移除显式值，并监听 `storage` 事件同步多标签页覆盖。存储失败不应阻断页面。
@@ -280,7 +286,7 @@ font-family: "Space Mono", "Noto Sans SC", "Noto Sans CJK SC",
 
 980/600是默认断点（CSS 中建议使用 `61.25em`/`37.5em` 及组件级 `@container` 容器查询），不是禁止添加断点。不要将趋势图的最小viewBox宽320套到所有图形，也不要将固定374px热力图套到任意类别矩阵。
 
-至少在1440、980、600、390、320px视口检查；再验证文本缩放、长标题、长标识符及大量选项。交互控件在细指针下至少 `24×24` CSS px，在粗指针触屏（`@media (pointer: coarse)`）下放大至至少 `44×44` CSS px，`:hover` 仅在 `@media (hover: hover)` 下应用；小图元应有足够大的替代操作入口。
+至少在1440、980、600、390、320px视口检查；再验证文本缩放、长标题、长标识符及大量选项。窄屏分组列表应避免「盒套盒」多层四边外框，可将内层卡片拍平为 `border-top` 细线分隔以回收横向阅读宽度。交互控件在细指针下至少 `24×24` CSS px，在粗指针触屏（`@media (pointer: coarse)`）下放大至至少 `44×44` CSS px（紧凑行内图标可用 `position: relative` + 负 `inset` 的 `::after` 扩展热区并确保相邻热区不重叠），`:hover` 仅在 `@media (hover: hover)` 下应用；小图元应有足够大的替代操作入口。
 
 ## 13. 可访问性落地要求
 
@@ -299,7 +305,7 @@ font-family: "Space Mono", "Noto Sans SC", "Noto Sans CJK SC",
 ## 14. 反模式
 
 1. 用大banner、插画、emoji、玻璃拟态、渐变或卡片重投影替代信息组织；选择 Ash Marble 时也不得把石纹铺满整页或覆盖交互控件。
-2. 将所有按钮做成高饱和彩色胶囊，或每张卡加彩色装饰条。
+2. 将所有按钮做成高饱和彩色胶囊，或**在卡片、提示条、导语块、`blockquote`、Callout 上使用加粗/彩色侧边高亮竖条**（含 `border-left: 2px–4px` 及 `::before` 左侧色条）；块级引用与提示一律改用四边统一 `1px` 细框扁平卡，轻量导语改用无框圆点/徽标行。
 3. 复制来源卡片数量、路径、固定日期粒度、分页大小、阈值与指标公式后称为通用设计。
 4. 把色槽存在当成组件已实现，把来源测试结果当成新项目测试结果。
 5. 静态快照显示假刷新进度；复制失败仍提示成功；规划操作冒充实际执行。

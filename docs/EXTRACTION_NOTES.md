@@ -87,3 +87,9 @@ disk-usage 文档明确其基础主题、字体、页头和 Seg 来源于 cc-usa
 Ash Marble 苍白／苍灰配色、纹理 SVG、矿物蓝重点 KPI 和可切换的静态示例，来自后续视觉方案探索，**不属于原两份项目设计文档提取出的共同默认设计语言**。第 1–6 节的提取日期、来源指纹和原有验证范围仅对应 1.0.0 基线，不得推断新视觉扩展在来源应用中已实现或测过。扩展继续使用相同的卡片几何与 Space Grotesk / Noto Sans SC 字体栈，具体边界见 [ASH_MARBLE.md](ASH_MARBLE.md)。
 
 扩展输入为 `ash-marble-pr-ready.zip`，SHA-256：`2a2aeefa23730390118a8d3ca3819e10fe7f54eccb3531840f003d66a9ffc500`。包内源文件接入后经独立于来源声明的本地审查修订；缓存、包装用补丁助手和原提交说明不作为运行资产提交。新增可复现的静态检查、无头 Chromium 示例检查，以及[全部 15 节覆盖审查](audits/AUDIT-0001-ash-marble-2026-10-09.md)。此次检查仅针对本仓库参考与模拟示例，不覆盖来源应用或接入项目。
+
+## 8. 演进记录（1.2.0）
+
+**Warm Linen 推荐默认预设**提取自 `hermes-webui`（提交 `319eba5` / `v517`，核心浅色方案定稿于 `v396` PR #360，后续打磨覆盖 `RFC-077/078/104/114/116` 与 `v501/v515–v517`），用于**正式淘汰原 `1.0.0` 全画布豆沙绿背景（`#c3ccb6`）**。为保持不破坏存量 `1.0.0`/`1.1.0` 接入方与基线指纹校验，`tokens/design-tokens.json` 除版本号外保持原值不变；`warm-linen` 以独立 overlay（[warm-linen.json](../tokens/warm-linen.json)、[warm-linen.css](../examples/warm-linen.css)、[WARM_LINEN.md](WARM_LINEN.md)）落地并设为推荐默认与示例首屏主题。
+
+业务专属结构（如聊天布局列宽、多视图导航、邮件卡片排版、批注数据模型与特定 `localStorage` key）未纳入通用核心。本次对暖纸数据色板（`s1..s5/other/seq/heat`）、独立 `critical-text` 与深色滚动条/`other` 进行了独立对比度校准，记录见 [AUDIT-0004](audits/AUDIT-0004-warm-linen-2026-12-23.md)。

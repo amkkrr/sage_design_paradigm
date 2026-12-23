@@ -20,6 +20,7 @@ REPO = Path(__file__).resolve().parents[1]
 URL = (REPO / "examples/ash-marble-demo.html").as_uri()
 BASE = json.loads((REPO / "tokens/design-tokens.json").read_text())
 ASH = json.loads((REPO / "tokens/ash-marble.json").read_text())
+WARM = json.loads((REPO / "tokens/warm-linen.json").read_text())
 WIDTHS = [1440, 980, 600, 390, 320]
 
 
@@ -67,7 +68,7 @@ class AshMarbleBrowser(unittest.TestCase):
         self.assertEqual(self.errors, [], "Browser errors")
         self.assertEqual(self.remote, [], "Example requested remote resources")
 
-    def load_state(self, palette="ash-marble", mode="auto", tone="pale", material="marble") -> None:
+    def load_state(self, palette="warm-linen", mode="auto", tone="pale", material="marble") -> None:
         self.page.evaluate("""state => {
           localStorage.clear();
           for (const [dimension,value] of Object.entries(state)) {
@@ -104,24 +105,45 @@ class AshMarbleBrowser(unittest.TestCase):
         }""")
 
     def test_01_complete_theme_and_viewport_matrix(self) -> None:
-        for system, palette, mode, tone, material in itertools.product(["light", "dark"], ["sage", "ash-marble"], ["auto", "light", "dark"], ["pale", "gray"], ["marble", "flat"]):
+        cases = []
+        for system, mode in itertools.product(["light", "dark"], ["auto", "light", "dark"]):
+            cases.append((system, "warm-linen", mode, "pale", "marble"))
+            cases.append((system, "sage", mode, "pale", "marble"))
+            for tone, material in itertools.product(["pale", "gray"], ["marble", "flat"]):
+                cases.append((system, "ash-marble", mode, tone, material))
+        for system, palette, mode, tone, material in cases:
             with self.subTest(system=system, palette=palette, mode=mode, tone=tone, material=material):
                 self.page.emulate_media(color_scheme=system)
                 self.load_state(palette, mode, tone, material)
                 resolved = system if mode == "auto" else mode
-                active = palette == "ash-marble" and resolved == "light"
-                colors = ASH["tones"][tone] if active else BASE["colors"][resolved]
+                active_ash = palette == "ash-marble" and resolved == "light"
+                active_warm = palette == "warm-linen"
+                if active_ash:
+                    colors = ASH["tones"][tone]
+                    expected_hero = ASH["accents"]["heroMetric"]
+                elif active_warm:
+                    colors = WARM[resolved]
+                    expected_hero = WARM[resolved]["accent-hero"]
+                else:
+                    colors = BASE["colors"][resolved]
+                    expected_hero = colors["ink-1"]
                 initial = self.snapshot()
                 self.assertEqual(initial["resolved"], resolved)
                 self.assertEqual(initial["metaScheme"], "light dark" if mode == "auto" else mode)
                 self.assertEqual(initial["page"], rgb(colors["page"]))
                 self.assertEqual(initial["card"], rgb(colors["surface-1"]))
-                self.assertEqual(initial["hero"], rgb(ASH["accents"]["heroMetric"] if active else colors["ink-1"]))
+                self.assertEqual(initial["hero"], rgb(expected_hero))
                 self.assertEqual(initial["secondary"], rgb(colors["ink-1"]))
                 self.assertEqual(initial["change"], rgb(colors["ink-3"]))
                 self.assertEqual(initial["track"], rgb(colors["surface-2"]))
-                if active:
+                if active_ash:
                     dc = ASH["dataColors"]["byTone"][tone]
+                    self.assertEqual(initial["priorBar"], rgb(dc["priorPeriod"]))
+                    self.assertEqual(initial["priorBorder"], rgb(dc["priorBorder"]))
+                    self.assertEqual(initial["currentBar"], rgb(dc["currentPeriod"]))
+                    self.assertEqual(initial["fills"], [rgb(dc[k]) for k in ("s1", "s2", "s3", "other")])
+                elif active_warm:
+                    dc = WARM["dataColors"][resolved]
                     self.assertEqual(initial["priorBar"], rgb(dc["priorPeriod"]))
                     self.assertEqual(initial["priorBorder"], rgb(dc["priorBorder"]))
                     self.assertEqual(initial["currentBar"], rgb(dc["currentPeriod"]))
@@ -131,11 +153,11 @@ class AshMarbleBrowser(unittest.TestCase):
                     self.assertEqual(initial["priorBorder"], rgb(colors["ink-3"]))
                     self.assertEqual(initial["currentBar"], rgb(colors["s1"]))
                     self.assertEqual(initial["fills"], [rgb(colors[k]) for k in ("s1", "s2", "s3", "other")])
-                self.assertEqual(initial["texture"], active and material == "marble")
-                self.assertEqual(initial["disabled"], not active)
+                self.assertEqual(initial["texture"], active_ash and material == "marble")
+                self.assertEqual(initial["disabled"], not active_ash)
                 for dimension in ["palette", "tone", "material"]:
                     self.assertEqual(self.page.locator(f'[data-{dimension}-choice][aria-pressed="true"]').count(), 1)
-                if active and material == "marble":
+                if active_ash and material == "marble":
                     self.assertAlmostEqual(float(initial["opacity"]), ASH["material"]["marble"]["opacity"])
                     self.assertEqual(initial["pointer"], "none")
                     self.assertNotEqual(initial["overflow"], "hidden")
@@ -165,12 +187,16 @@ class AshMarbleBrowser(unittest.TestCase):
                         self.assertAlmostEqual(geometry["card"], geometry["content"], delta=.1)
                     type(self).results["viewportCases"] += 1
         self.page.emulate_media(color_scheme="light")
-        self.load_state()
+        self.load_state(palette="warm-linen", mode="light")
         if self.artifacts:
             for width in [1440, 320]:
                 self.page.set_viewport_size({"width": width, "height": 1000})
                 self.page.evaluate("window.scrollTo(0,0)")
-                self.page.screenshot(path=str(self.artifacts / f"ash-pale-marble-{width}.png"), full_page=True)
+                self.page.screenshot(path=str(self.artifacts / f"warm-linen-light-{width}.png"), full_page=True)
+            self.load_state(palette="ash-marble", mode="light", tone="pale", material="marble")
+            self.page.set_viewport_size({"width": 1440, "height": 1000})
+            self.page.evaluate("window.scrollTo(0,0)")
+            self.page.screenshot(path=str(self.artifacts / "ash-pale-marble-1440.png"), full_page=True)
 
     def test_02_data_contract_and_accessible_exact_values(self) -> None:
         self.assertEqual(self.page.locator("#trend-bars .column").count(), 7)
@@ -212,6 +238,7 @@ class AshMarbleBrowser(unittest.TestCase):
         self.assertEqual(bar_styles["cBg"], bar_styles["cBorder"], "Current bar must remain solid-filled")
 
     def test_03_keyboard_focus_persistence_auto_and_invalid_storage(self) -> None:
+        self.load_state(palette="ash-marble", mode="auto", tone="pale", material="marble")
         self.page.locator("summary").first.focus()
         self.page.locator("summary").first.press("Enter")
         gray = self.page.locator('[data-tone-choice="gray"]')
@@ -246,8 +273,9 @@ class AshMarbleBrowser(unittest.TestCase):
         self.page.evaluate("['palette','mode','tone','material'].forEach(d=>localStorage.setItem('sage-ash-marble-demo:'+d,'invalid'))")
         self.page.reload()
         restored = self.snapshot()
-        self.assertEqual((restored["palette"], restored["mode"], restored["tone"], restored["material"]), ("ash-marble", "auto", "pale", "marble"))
+        self.assertEqual((restored["palette"], restored["mode"], restored["tone"], restored["material"]), ("warm-linen", "auto", "pale", "marble"))
         self.assertEqual(restored["resolved"], "dark")
+        self.load_state(palette="ash-marble", mode="auto", tone="pale", material="marble")
         self.page.emulate_media(color_scheme="light")
         self.page.wait_for_function("document.documentElement.dataset.resolvedTheme === 'light'")
         gray.focus()
@@ -259,13 +287,15 @@ class AshMarbleBrowser(unittest.TestCase):
         self.assertEqual(self.snapshot()["tone"], "pale", "aria-disabled item must ignore activation")
 
     def test_04_storage_unavailable_and_script_unavailable(self) -> None:
+        self.load_state(palette="ash-marble", mode="auto", tone="pale", material="marble")
         self.context.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new DOMException('blocked','SecurityError')}})")
         self.page.reload()
         self.assertIn("存储不可用", self.page.locator("#display-status").inner_text())
+        self.page.locator('[data-palette-choice="ash-marble"]').click()
         self.page.locator('[data-tone-choice="gray"]').click()
         self.assertEqual(self.snapshot()["tone"], "gray")
         self.assertEqual(self.snapshot()["values"][0], "128,430")
-        for scheme, expected_page in [("light", ASH["tones"]["pale"]["page"]), ("dark", BASE["colors"]["dark"]["page"])]:
+        for scheme, expected_page in [("light", WARM["light"]["page"]), ("dark", WARM["dark"]["page"])]:
             no_script = self.browser.new_context(java_script_enabled=False, color_scheme=scheme)
             try:
                 page = no_script.new_page()
@@ -278,6 +308,7 @@ class AshMarbleBrowser(unittest.TestCase):
                 no_script.close()
 
     def test_05_preferences_nested_control_guards_and_text_stress(self) -> None:
+        self.load_state(palette="ash-marble", mode="light", tone="pale", material="marble")
         self.page.emulate_media(reduced_motion="reduce")
         self.assertEqual(self.page.locator("body").evaluate("n=>getComputedStyle(n).transitionDuration"), "0s")
         self.assertEqual(self.page.locator("body").evaluate("n=>getComputedStyle(n).animationName"), "none")
@@ -336,9 +367,9 @@ class AshMarbleBrowser(unittest.TestCase):
         scroll.focus()
         self.assertTrue(scroll.evaluate("n=>n===document.activeElement"))
         if self.artifacts:
-            self.load_state(mode="dark")
+            self.load_state(palette="warm-linen", mode="dark")
             self.page.evaluate("window.scrollTo(0,0)")
-            self.page.screenshot(path=str(self.artifacts / "sage-dark-320.png"), full_page=True)
+            self.page.screenshot(path=str(self.artifacts / "warm-linen-dark-320.png"), full_page=True)
 
     def test_06_modern_web_guidance_capabilities_and_fallbacks(self) -> None:
         meta = self.page.evaluate("""() => ({
@@ -367,10 +398,12 @@ class AshMarbleBrowser(unittest.TestCase):
         self.assertEqual(meta["rowThSticky"], "sticky")
 
         # Native focusgroup single-tab-stop and cross-group arrow navigation.
-        first_btn = self.page.locator('[data-palette-choice="sage"]')
+        first_btn = self.page.locator('[data-palette-choice="warm-linen"]')
         first_btn.focus()
         self.page.keyboard.press("ArrowRight")
         self.assertEqual(self.page.evaluate("document.activeElement.dataset.paletteChoice"), "ash-marble")
+        self.page.keyboard.press("ArrowRight")
+        self.assertEqual(self.page.evaluate("document.activeElement.dataset.paletteChoice"), "sage")
         self.page.keyboard.press("ArrowRight")
         self.assertEqual(self.page.evaluate("document.activeElement.dataset.toneChoice"), "pale")
         self.page.keyboard.press("Tab")
@@ -423,12 +456,12 @@ class AshMarbleBrowser(unittest.TestCase):
             fb_page.goto(URL)
             fb_page.wait_for_function("document.getElementById('total-calls').textContent === '128,430'")
             tab_indices = fb_page.locator('[role="toolbar"] button').evaluate_all("nodes=>nodes.map(n=>n.tabIndex)")
-            self.assertEqual(tab_indices, [0, -1, -1, -1, -1, -1, -1])
-            fb_page.locator('[data-palette-choice="sage"]').focus()
+            self.assertEqual(tab_indices, [0, -1, -1, -1, -1, -1, -1, -1])
+            fb_page.locator('[data-palette-choice="warm-linen"]').focus()
             fb_page.keyboard.press("End")
             self.assertEqual(fb_page.evaluate("document.activeElement.id"), "theme-mode")
             fb_page.keyboard.press("ArrowRight")
-            self.assertEqual(fb_page.evaluate("document.activeElement.dataset.paletteChoice"), "sage")
+            self.assertEqual(fb_page.evaluate("document.activeElement.dataset.paletteChoice"), "warm-linen")
             fb_page.keyboard.press("Tab")
             self.assertTrue(fb_page.evaluate("document.activeElement.classList.contains('chart-scroll')"))
             fb_page.locator("summary").first.click()
