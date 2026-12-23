@@ -1,27 +1,29 @@
 <!doctype html>
-<html lang="zh-CN" data-palette="ash-marble" data-theme-mode="auto" data-ash-tone="pale" data-ash-material="marble">
+<html lang="zh-CN" data-palette="warm-linen" data-theme-mode="auto" data-ash-tone="pale" data-ash-material="marble">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="text-scale" content="scale">
   <meta name="color-scheme" content="light dark">
-  <title>Ash Marble · Sage 可选主题示例</title>
+  <title>Warm Linen · Ash Marble · Sage 主题示例</title>
   <!-- Sync stored/system theme before styles; CSS still follows OS color-scheme if JS is disabled. -->
   <script src="ash-marble-demo.js"></script>
   <link rel="stylesheet" href="ash-marble-demo.css">
+  <link rel="stylesheet" href="warm-linen.css">
   <link rel="stylesheet" href="ash-marble.css">
 </head>
 <body>
   <main class="shell">
     <header class="masthead">
-      <h1>Sage · Ash Marble 可选主题</h1>
-      <p>静态概念示例 · v1.1.0 · 演示数据，非真实统计</p>
+      <h1>Sage · Warm Linen 与可选主题</h1>
+      <p>静态概念示例 · v1.2.0 · 演示数据，非真实统计</p>
     </header>
 
     <div class="filters" role="toolbar" focusgroup="toolbar wrap" aria-label="显示设置">
       <div class="control-set" role="group" aria-label="配色方案">
-        <button type="button" data-palette-choice="sage" aria-pressed="false" disabled>Sage</button>
-        <button type="button" data-palette-choice="ash-marble" aria-pressed="true" disabled>Ash Marble</button>
+        <button type="button" data-palette-choice="warm-linen" aria-pressed="true" disabled>Warm Linen</button>
+        <button type="button" data-palette-choice="ash-marble" aria-pressed="false" disabled>Ash Marble</button>
+        <button type="button" data-palette-choice="sage" aria-pressed="false" disabled>Sage（旧版）</button>
       </div>
       <span class="toolbar-sep" role="separator" aria-orientation="vertical"></span>
       <div class="control-set" role="group" aria-label="Ash 浅色调">
@@ -115,9 +117,9 @@
     <footer>
       <p>来源：内置固定模拟数据；无采集、外部服务请求、刷新、写入业务数据或真实操作。显示设置仅影响外观；图表、指标和分母不变。</p>
       <p>字体仅声明 Space Grotesk / Noto Sans SC 栈，本例不加载字体文件，实际使用本机 fallback；不代表字体、读屏或生产组件已通过认证。</p>
-      <p>脚本不可用时提供 <a href="../docs/ASH_MARBLE.md">主题规范与数据说明</a>；原 Sage 项目的组件、业务与无障碍验收仍由接入项目完成。</p>
+      <p>脚本不可用时提供 <a href="../docs/WARM_LINEN.md">Warm Linen 推荐规范</a>与 <a href="../docs/ASH_MARBLE.md">Ash Marble 扩展规范</a>；原 Sage 项目的组件、业务与无障碍验收仍由接入项目完成。</p>
     </footer>
-    <noscript><p>脚本不可用：此示例未生成图表或指标，请阅读 <a href="../docs/ASH_MARBLE.md">主题规范与数据说明</a>；不将缺失值显示为零。</p></noscript>
+    <noscript><p>脚本不可用：此示例未生成图表或指标，请阅读 <a href="../docs/WARM_LINEN.md">Warm Linen 推荐规范</a>或 <a href="../docs/ASH_MARBLE.md">Ash Marble 扩展规范</a>；不将缺失值显示为零。</p></noscript>
   </main>
 </body>
 </html>

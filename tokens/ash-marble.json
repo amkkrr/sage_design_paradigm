@@ -1,6 +1,6 @@
 {
   "name": "Ash Marble optional palette and material",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "format": "plain-json-reference-not-dtcg",
   "extends": "design-tokens.json",
   "palette": "ash-marble",

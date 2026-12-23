@@ -1,0 +1,215 @@
+{
+  "name": "Warm Linen Sage recommended preset",
+  "version": "1.2.0",
+  "format": "plain-json-reference-not-dtcg",
+  "extends": "design-tokens.json",
+  "palette": "warm-linen",
+  "status": "recommended-default",
+  "replacesLegacyLightCanvas": "#c3ccb6",
+  "philosophy": "90% neutral warm linen paper surfaces + <=10% muted sage role color; zero harsh pure-white card glare, zero thick side highlight bars, AA-verified status text tokens",
+  "light": {
+    "page": "#efede7",
+    "surface-1": "#f7f6f2",
+    "surface-2": "#e6e4dc",
+    "accent": "#e2e0d7",
+    "ink-1": "#1b1f1d",
+    "ink-2": "#363e39",
+    "ink-3": "#565e59",
+    "grid": "#d8d5cb",
+    "axis": "#78766e",
+    "hairline": "rgba(24,30,26,0.10)",
+    "wash": "rgba(24,30,26,0.05)",
+    "focus": "#336447",
+    "primary": "#2d583e",
+    "primary-foreground": "#f7f6f2",
+    "role-tint": "#dfe8e1",
+    "role-tint-fg": "#142d26",
+    "role-tint-border": "rgba(168,190,175,0.45)",
+    "accent-hero": "#2d583e",
+    "accent-secondary": "#363e39",
+    "scrollbar-thumb": "#73726b",
+    "scrollbar-track": "transparent",
+    "good": "#166534",
+    "good-text": "#166534",
+    "warning": "#8a5600",
+    "warning-text": "#8a5600",
+    "critical": "#c43232",
+    "critical-text": "#b22929",
+    "running": "#4e49a3",
+    "advisory": "#0369a1"
+  },
+  "dark": {
+    "page": "#0d0d0d",
+    "surface-1": "#1a1a19",
+    "surface-2": "#262624",
+    "accent": "#262624",
+    "ink-1": "#ffffff",
+    "ink-2": "#c3c2b7",
+    "ink-3": "#93918b",
+    "grid": "#2c2c2a",
+    "axis": "#5c5b55",
+    "hairline": "rgba(255,255,255,0.10)",
+    "wash": "rgba(255,255,255,0.06)",
+    "focus": "#7cb48a",
+    "primary": "#93c69d",
+    "primary-foreground": "#0d0d0d",
+    "role-tint": "#2a3932",
+    "role-tint-fg": "#ffffff",
+    "role-tint-border": "rgba(79,99,88,0.35)",
+    "accent-hero": "#93c69d",
+    "accent-secondary": "#c3c2b7",
+    "scrollbar-thumb": "#767672",
+    "scrollbar-track": "transparent",
+    "good": "#4ade80",
+    "good-text": "#4ade80",
+    "warning": "#fbbf24",
+    "warning-text": "#fbbf24",
+    "critical": "#d03b3b",
+    "critical-text": "#f87171",
+    "running": "#ada4f9",
+    "advisory": "#38bdf8"
+  },
+  "optionalOled": {
+    "policy": "Opt-in only; does not change the standard auto -> light -> dark -> auto theme cycle. auto never resolves to oled.",
+    "page": "#000000",
+    "surface-1": "#0f0f0f",
+    "surface-2": "#1a1a1a",
+    "ink-1": "#e5e5e5",
+    "ink-2": "#b8b8b3",
+    "ink-3": "#8f8f8f",
+    "hairline": "#2e2e2e",
+    "focus": "#7cb48a",
+    "primary": "#8dc096",
+    "primary-foreground": "#000000",
+    "role-tint": "#1b2721",
+    "role-tint-fg": "#e5e5e5",
+    "role-tint-border": "rgba(73,93,83,0.35)",
+    "good-text": "#009163",
+    "warning-text": "#c47d03",
+    "critical-text": "#e06c6c",
+    "scrim": "rgba(0,0,0,0.60)",
+    "scrim-strong": "rgba(0,0,0,0.70)"
+  },
+  "dataColors": {
+    "note": "Categorical series colors stay independent from sage UI role accents and status colors, and clear >=3.0:1 non-text contrast on both surface-1 and surface-2. Legacy Sage v1.0 s2/s4/s5 failed 3:1 on warm linen paper and must not be reused uncalibrated.",
+    "light": {
+      "s1": "#2f6690",
+      "s2": "#b85028",
+      "s3": "#1f7268",
+      "s4": "#946200",
+      "s5": "#9b4368",
+      "other": "#6d7068",
+      "priorPeriod": "#d9d6cd",
+      "priorBorder": "#66645c",
+      "currentPeriod": "#2f6690",
+      "seq": ["#e6e4dc", "#d5e1ea", "#b6cee0", "#8eb3ce", "#5e90b5", "#2f6690", "#234e70", "#18374f"],
+      "heat": ["#e6e4dc", "#d2e2da", "#b1cfc1", "#88b5a1", "#5f977f", "#387059", "#285341", "#1a392c"]
+    },
+    "dark": {
+      "s1": "#3987e5",
+      "s2": "#d95926",
+      "s3": "#199e70",
+      "s4": "#c98500",
+      "s5": "#d55181",
+      "other": "#7a7a76",
+      "priorPeriod": "#262624",
+      "priorBorder": "#898781",
+      "currentPeriod": "#3987e5",
+      "seq": ["#262624", "#0d366b", "#104281", "#184f95", "#1c5cab", "#3987e5", "#5598e7", "#9ec5f4"],
+      "heat": ["#262624", "#293b4b", "#3e5366", "#536c80", "#68849b", "#7e9db5", "#94b6cf", "#abcfe9"]
+    }
+  },
+  "readingAccents": {
+    "inlineCode": {
+      "light": {
+        "terracotta": "#802913",
+        "plum": "#5b3275",
+        "tintedAlpha": 0.09,
+        "tintedBorderAlpha": 0.20,
+        "neutralAlpha": 0.07
+      },
+      "dark": {
+        "terracotta": "#f0a78e",
+        "plum": "#c5a7e8",
+        "tintedAlpha": 0.11,
+        "tintedBorderAlpha": 0.22,
+        "neutralAlpha": 0.07
+      },
+      "note": "In dense path/reference views, tint foreground text only without pill backgrounds to prevent checkerboard noise."
+    },
+    "highlights": {
+      "light": {
+        "note": "rgba(166,202,182,0.38)",
+        "verify": "rgba(234,196,120,0.45)",
+        "verifyUnderline": "rgba(164,110,26,0.72)",
+        "jump": "rgba(82,144,116,0.34)"
+      },
+      "dark": {
+        "note": "rgba(88,146,118,0.36)",
+        "verify": "rgba(186,134,44,0.38)",
+        "verifyUnderline": "rgba(232,184,96,0.78)",
+        "jump": "rgba(108,178,144,0.40)"
+      }
+    },
+    "paperOverlayBadge": {
+      "background": "rgba(24,28,25,0.76)",
+      "foreground": "#f7f6f2",
+      "border": "rgba(24,28,25,0.24)",
+      "note": "High-contrast pill for overlays sitting atop external white paper content (e.g. PDF pages) regardless of app light/dark theme."
+    }
+  },
+  "radius": {
+    "sm": 4,
+    "md": 6,
+    "lg": 8,
+    "modal": 12,
+    "pill": 999
+  },
+  "floatingChrome": {
+    "policy": "Optional and strictly limited to floating mobile bars, popovers, dialogs, and transient toast drawers. Never apply blur or translucent glass to regular content cards.",
+    "light": {
+      "edgeHighlight": "rgba(255,255,255,0.72)",
+      "glassMixPercent": 78,
+      "toastSurfaceMixPercent": 88,
+      "blurPx": 18
+    },
+    "dark": {
+      "edgeHighlight": "rgba(255,255,255,0.05)",
+      "glassMixPercent": 72,
+      "toastSurfaceMixPercent": 88,
+      "blurPx": 18
+    }
+  },
+  "scrollbar": {
+    "lightThumb": "#73726b",
+    "darkThumb": "#767672",
+    "highContrastLightThumb": "#000000",
+    "highContrastLightTrack": "#ffffff",
+    "highContrastDarkThumb": "#ffffff",
+    "highContrastDarkTrack": "#000000",
+    "policy": "Use scrollbar-color with >=3:1 thumb contrast and @media (prefers-contrast: more) override. Keep scrollbar-width: auto on scrollable panes so pointer targets stay usable; wrap ::-webkit-scrollbar fallbacks inside @supports not (scrollbar-color: auto)."
+  },
+  "oklchReference": {
+    "note": "Authoritative JSON values above are sRGB hex/rgba for universal tool compatibility. Equivalent OKLCH references from hermes-webui v396-v517:",
+    "lightPrimary": "oklch(0.42 0.065 156)",
+    "lightFocus": "oklch(0.46 0.072 156)",
+    "lightRoleTint": "oklch(0.922 0.013 155)",
+    "lightRoleTintBorder": "oklch(0.78 0.032 155 / 0.45)",
+    "lightScrollbarThumb": "oklch(0.55 0.01 95)",
+    "lightRunning": "oklch(0.46 0.14 282)",
+    "darkPrimary": "oklch(0.78 0.08 150)",
+    "darkFocus": "oklch(0.72 0.085 152)",
+    "darkRoleTint": "oklch(0.33 0.024 162)"
+  },
+  "themeCompatibility": {
+    "existingCycle": ["auto", "light", "dark"],
+    "darkPolicy": "Retain canonical near-black canvas (#0d0d0d/#1a1a19/#262624) with subtle sage role accents (#93c69d/#7cb48a) and AA status text tokens.",
+    "forcedColorsPolicy": "Use system keywords and non-color cues; never rely on role-tint fill, translucent chrome, or box-shadow alone."
+  },
+  "typography": {
+    "primary": "Space Grotesk",
+    "cjk": "Noto Sans SC",
+    "mono": "Space Mono",
+    "assetPolicy": "Font names are stacks only; target applications must legally source and load font files themselves."
+  }
+}

@@ -1,6 +1,6 @@
 # Ash Marble · 苍白／苍灰可选主题
 
-> 可选视觉扩展，版本 1.1.0。压缩包中的看板概念是视觉方向，**不是原 cc-usage-viewer / disk-usage 的已实现能力，也不是可直接运行的生产组件库**。原 Sage light / dark token 除版本号外全部原样保留。
+> 可选视觉扩展，版本 1.2.0（配色与材质规则同 1.1.0，未改动）。**`1.2.0` 起新项目默认浅色推荐改用 [Warm Linen](WARM_LINEN.md)，原全画布豆沙绿 `#c3ccb6` 仅保留作兼容**；压缩包中的看板概念仍是视觉方向，**不是原 cc-usage-viewer / disk-usage 的已实现能力，也不是可直接运行的生产组件库**。
 >
 > 基线：[DESIGN_PARADIGM.md](DESIGN_PARADIGM.md)；接入契约：[ADOPTION_TEMPLATE.md](ADOPTION_TEMPLATE.md)；来源边界：[EXTRACTION_NOTES.md](EXTRACTION_NOTES.md)；初始审查：[AUDIT-0001](audits/AUDIT-0001-ash-marble-2026-10-09.md)；现代 Web 升级审查：[AUDIT-0002](audits/AUDIT-0002-modern-web-guidance-2026-11-13.md)；图表与柱状条配色审查：[AUDIT-0003](audits/AUDIT-0003-chart-palette-alignment-2026-11-15.md)。
 
