@@ -1,0 +1,143 @@
+{
+  "name": "Sage mid-tone presets",
+  "version": "1.3.0",
+  "format": "plain-json-reference-not-dtcg",
+  "extends": "design-tokens.json",
+  "status": "optional",
+  "source": {
+    "project": "hermes-webui",
+    "version": "v544",
+    "commit": "0939487aaefb3c1cde88811ea5a8bdd1401b0e98",
+    "pullRequest": 540
+  },
+  "themeCompatibility": {
+    "existingCycle": ["auto", "light", "dark"],
+    "policy": "Select either preset explicitly and use its fixed colorScheme. System mode continues to resolve to the host's standard light or dark palette."
+  },
+  "palettes": {
+    "oat-stone": {
+      "name": "Oat Stone · 燕麦暖石",
+      "colorScheme": "light",
+      "colors": {
+        "desktop-backdrop": "#aba498",
+        "page": "#bdb6ab",
+        "surface-1": "#d3cdc3",
+        "surface-2": "#b0aa9f",
+        "popover": "#d9d3c9",
+        "accent": "#a7a095",
+        "ink-1": "#141816",
+        "ink-2": "#262c28",
+        "ink-3": "#333935",
+        "grid": "#968f84",
+        "axis": "#333935",
+        "hairline": "rgba(26,24,20,0.16)",
+        "wash": "rgba(26,24,20,0.08)",
+        "focus": "#1e5436",
+        "primary": "#16482d",
+        "primary-foreground": "#f6f4ee",
+        "role-tint": "#a3b3a7",
+        "role-tint-fg": "#0f241c",
+        "role-tint-border": "rgba(98,124,106,0.45)",
+        "scrollbar-thumb": "#544f47",
+        "good": "#0f5228",
+        "good-text": "#0a4721",
+        "warning": "#6b3f00",
+        "warning-text": "#593400",
+        "critical": "#9c1b1b",
+        "critical-text": "#781212",
+        "critical-foreground": "#f6f4ee",
+        "running": "#373271",
+        "advisory": "#024e7a",
+        "advisory-text": "#00406a"
+      },
+      "dataColors": {
+        "s1": "#255478",
+        "s2": "#923c21",
+        "s3": "#155b53",
+        "s4": "#724900",
+        "s5": "#793254",
+        "other": "#51544e",
+        "priorPeriod": "#b0aa9f",
+        "priorBorder": "#51544e",
+        "currentPeriod": "#255478",
+        "seq": ["#b0aa9f", "#9fa09a", "#848e93", "#667c8a", "#466981", "#255478", "#1a405e", "#102d45"],
+        "heat": ["#b0aa9f", "#9da196", "#7e9187", "#5e8077", "#3a6e65", "#155b53", "#104640", "#0a312d"]
+      },
+      "readingAccents": {
+        "inlineCode": { "terracotta": "#6d1e0a", "plum": "#4c2664" },
+        "syntax": {
+          "keyword": "#730a17",
+          "string": "#03224a",
+          "comment": "#2d343b",
+          "number": "#003270",
+          "title": "#3e187a",
+          "builtin": "#632200",
+          "name": "#094218"
+        }
+      },
+      "floatingChrome": { "edgeHighlight": "rgba(255,253,248,0.42)", "glassMixPercent": 80 }
+    },
+    "warm-graphite": {
+      "name": "Warm Graphite · 石墨暖灰",
+      "colorScheme": "dark",
+      "colors": {
+        "desktop-backdrop": "#3d3b37",
+        "page": "#4c4a46",
+        "surface-1": "#575550",
+        "surface-2": "#3e3d39",
+        "popover": "#5d5b56",
+        "accent": "#63615b",
+        "ink-1": "#faf9f5",
+        "ink-2": "#e2dfd7",
+        "ink-3": "#dbd8d0",
+        "grid": "#76736b",
+        "axis": "#dbd8d0",
+        "hairline": "rgba(255,252,245,0.14)",
+        "wash": "rgba(255,252,245,0.06)",
+        "focus": "#9bd4a9",
+        "primary": "#a8ddb2",
+        "primary-foreground": "#141f18",
+        "role-tint": "#546d5f",
+        "role-tint-fg": "#ffffff",
+        "role-tint-border": "rgba(137,167,150,0.42)",
+        "scrollbar-thumb": "#b4b0aa",
+        "good": "#9ae8a9",
+        "good-text": "#9ae8a9",
+        "warning": "#f8d074",
+        "warning-text": "#f8d074",
+        "critical": "#ffc0bd",
+        "critical-text": "#ffc0bd",
+        "critical-foreground": "#240c0c",
+        "running": "#cecafd",
+        "advisory": "#93dafd",
+        "advisory-text": "#93dafd"
+      },
+      "dataColors": {
+        "s1": "#83b9ef",
+        "s2": "#f39371",
+        "s3": "#62c5b5",
+        "s4": "#dfb258",
+        "s5": "#e99fc4",
+        "other": "#b9b6ae",
+        "priorPeriod": "#3e3d39",
+        "priorBorder": "#b9b6ae",
+        "currentPeriod": "#83b9ef",
+        "seq": ["#3e3d39", "#464c4f", "#546573", "#637f99", "#729bc3", "#83b9ef", "#a8cff6", "#cce5fc"],
+        "heat": ["#3e3d39", "#424d48", "#4a6961", "#51857b", "#59a497", "#62c5b5", "#8bd9cb", "#b4ede1"]
+      },
+      "readingAccents": {
+        "inlineCode": { "terracotta": "#f9c8ac", "plum": "#decaf9" },
+        "syntax": {
+          "keyword": "#ffa299",
+          "string": "#bce0ff",
+          "comment": "#b7bcc4",
+          "number": "#9bd0ff",
+          "title": "#e0c2ff",
+          "builtin": "#ffbe80",
+          "name": "#9cf0a4"
+        }
+      },
+      "floatingChrome": { "edgeHighlight": "rgba(255,252,245,0.10)", "glassMixPercent": 76 }
+    }
+  }
+}

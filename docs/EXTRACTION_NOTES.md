@@ -93,3 +93,9 @@ Ash Marble 苍白／苍灰配色、纹理 SVG、矿物蓝重点 KPI 和可切换
 **Warm Linen 推荐默认预设**提取自 `hermes-webui`（提交 `319eba5` / `v517`，核心浅色方案定稿于 `v396` PR #360，后续打磨覆盖 `RFC-077/078/104/114/116` 与 `v501/v515–v517`），用于**正式淘汰原 `1.0.0` 全画布豆沙绿背景（`#c3ccb6`）**。为保持不破坏存量 `1.0.0`/`1.1.0` 接入方与基线指纹校验，`tokens/design-tokens.json` 除版本号外保持原值不变；`warm-linen` 以独立 overlay（[warm-linen.json](../tokens/warm-linen.json)、[warm-linen.css](../examples/warm-linen.css)、[WARM_LINEN.md](WARM_LINEN.md)）落地并设为推荐默认与示例首屏主题。
 
 业务专属结构（如聊天布局列宽、多视图导航、邮件卡片排版、批注数据模型与特定 `localStorage` key）未纳入通用核心。本次对暖纸数据色板（`s1..s5/other/seq/heat`）、独立 `critical-text` 与深色滚动条/`other` 进行了独立对比度校准，记录见 [AUDIT-0004](audits/AUDIT-0004-warm-linen-2026-12-23.md)。
+
+## 9. 中明度配色回流（1.3.0）
+
+[燕麦暖石与石墨暖灰](MID_TONES.md)来自 `hermes-webui` 的 `v544`（PR #540，提交 `0939487aaefb3c1cde88811ea5a8bdd1401b0e98`）。提取依据是 `docker/index.html` 中的 `.oat` 和 `.dark.graphite`，以及 Hermes 设计规范的 Mid-Tone Themes 小节。映射保留画布、卡片、沉底槽、浮层、墨色、松绿角色色和阅读色，把原用户气泡色用作通用 `role-tint`。原有 OKLCH 值采用 8 位 sRGB 作为可移植值。
+
+Sage 为两套卡片与沉底槽校准了数据色和序列色阶，也为燕麦暖石补齐了适合看板小字的状态色。离线示例按预设固定明暗极性，原标准模式偏好保留在原来的存储项中。[JSON token](../tokens/mid-tones.json)和 [CSS 配方](../examples/mid-tones.css)可独立接入。

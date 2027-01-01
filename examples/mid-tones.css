@@ -1,0 +1,206 @@
+/* Sage mid-tone palette recipe. Set data-palette="oat-stone" or
+   data-palette="warm-graphite" on <html> to select a fixed color scheme. */
+@layer base, theme, components, utilities;
+
+@layer theme {
+  :root:is([data-palette="oat-stone"], [data-palette="warm-graphite"]) {
+    --accent-hero: var(--primary);
+    --accent-secondary: var(--ink-2);
+    --scrollbar-track: transparent;
+    --data-s1: var(--s1);
+    --data-s2: var(--s2);
+    --data-s3: var(--s3);
+    --data-s4: var(--s4);
+    --data-s5: var(--s5);
+    --data-other: var(--other);
+    accent-color: var(--primary);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  :root[data-palette="oat-stone"] {
+    color-scheme: light;
+    --desktop-backdrop: #aba498;
+    --page: #bdb6ab;
+    --surface-1: #d3cdc3;
+    --surface-2: #b0aa9f;
+    --popover: #d9d3c9;
+    --accent: #a7a095;
+    --ink-1: #141816;
+    --ink-2: #262c28;
+    --ink-3: #333935;
+    --grid: #968f84;
+    --axis: #333935;
+    --hairline: rgba(26,24,20,0.16);
+    --wash: rgba(26,24,20,0.08);
+    --focus: #1e5436;
+    --primary: #16482d;
+    --primary-foreground: #f6f4ee;
+    --role-tint: #a3b3a7;
+    --role-tint-fg: #0f241c;
+    --role-tint-border: rgba(98,124,106,0.45);
+    --scrollbar-thumb: #544f47;
+    --good: #0f5228;
+    --good-text: #0a4721;
+    --warning: #6b3f00;
+    --warning-text: #593400;
+    --critical: #9c1b1b;
+    --critical-text: #781212;
+    --critical-foreground: #f6f4ee;
+    --running: #373271;
+    --advisory: #024e7a;
+    --advisory-text: #00406a;
+    --inline-code-terracotta: #6d1e0a;
+    --inline-code-plum: #4c2664;
+    --code-keyword: #730a17;
+    --code-string: #03224a;
+    --code-comment: #2d343b;
+    --code-number: #003270;
+    --code-title: #3e187a;
+    --code-builtin: #632200;
+    --code-name: #094218;
+    --edge-hi: rgba(255,253,248,0.42);
+    --glass-mix: 80%;
+
+    --s1: #255478;
+    --s2: #923c21;
+    --s3: #155b53;
+    --s4: #724900;
+    --s5: #793254;
+    --other: #51544e;
+    --data-prior-period: #b0aa9f;
+    --data-prior-border: #51544e;
+    --data-current-period: #255478;
+    --seq-0: #b0aa9f;
+    --seq-1: #9fa09a;
+    --seq-2: #848e93;
+    --seq-3: #667c8a;
+    --seq-4: #466981;
+    --seq-5: #255478;
+    --seq-6: #1a405e;
+    --seq-7: #102d45;
+    --heat-0: #b0aa9f;
+    --heat-1: #9da196;
+    --heat-2: #7e9187;
+    --heat-3: #5e8077;
+    --heat-4: #3a6e65;
+    --heat-5: #155b53;
+    --heat-6: #104640;
+    --heat-7: #0a312d;
+  }
+
+  :root[data-palette="warm-graphite"] {
+    color-scheme: dark;
+    --desktop-backdrop: #3d3b37;
+    --page: #4c4a46;
+    --surface-1: #575550;
+    --surface-2: #3e3d39;
+    --popover: #5d5b56;
+    --accent: #63615b;
+    --ink-1: #faf9f5;
+    --ink-2: #e2dfd7;
+    --ink-3: #dbd8d0;
+    --grid: #76736b;
+    --axis: #dbd8d0;
+    --hairline: rgba(255,252,245,0.14);
+    --wash: rgba(255,252,245,0.06);
+    --focus: #9bd4a9;
+    --primary: #a8ddb2;
+    --primary-foreground: #141f18;
+    --role-tint: #546d5f;
+    --role-tint-fg: #ffffff;
+    --role-tint-border: rgba(137,167,150,0.42);
+    --scrollbar-thumb: #b4b0aa;
+    --good: #9ae8a9;
+    --good-text: #9ae8a9;
+    --warning: #f8d074;
+    --warning-text: #f8d074;
+    --critical: #ffc0bd;
+    --critical-text: #ffc0bd;
+    --critical-foreground: #240c0c;
+    --running: #cecafd;
+    --advisory: #93dafd;
+    --advisory-text: #93dafd;
+    --inline-code-terracotta: #f9c8ac;
+    --inline-code-plum: #decaf9;
+    --code-keyword: #ffa299;
+    --code-string: #bce0ff;
+    --code-comment: #b7bcc4;
+    --code-number: #9bd0ff;
+    --code-title: #e0c2ff;
+    --code-builtin: #ffbe80;
+    --code-name: #9cf0a4;
+    --edge-hi: rgba(255,252,245,0.10);
+    --glass-mix: 76%;
+
+    --s1: #83b9ef;
+    --s2: #f39371;
+    --s3: #62c5b5;
+    --s4: #dfb258;
+    --s5: #e99fc4;
+    --other: #b9b6ae;
+    --data-prior-period: #3e3d39;
+    --data-prior-border: #b9b6ae;
+    --data-current-period: #83b9ef;
+    --seq-0: #3e3d39;
+    --seq-1: #464c4f;
+    --seq-2: #546573;
+    --seq-3: #637f99;
+    --seq-4: #729bc3;
+    --seq-5: #83b9ef;
+    --seq-6: #a8cff6;
+    --seq-7: #cce5fc;
+    --heat-0: #3e3d39;
+    --heat-1: #424d48;
+    --heat-2: #4a6961;
+    --heat-3: #51857b;
+    --heat-4: #59a497;
+    --heat-5: #62c5b5;
+    --heat-6: #8bd9cb;
+    --heat-7: #b4ede1;
+  }
+
+  @media (prefers-contrast: more) {
+    :root[data-palette="oat-stone"] {
+      --scrollbar-thumb: #000000;
+      --scrollbar-track: #ffffff;
+    }
+
+    :root[data-palette="warm-graphite"] {
+      --scrollbar-thumb: #ffffff;
+      --scrollbar-track: #000000;
+    }
+  }
+
+  @supports not (scrollbar-color: auto) {
+    :root:is([data-palette="oat-stone"], [data-palette="warm-graphite"]) :is(.chart-scroll, .table-scroll) {
+      scrollbar-width: auto;
+    }
+
+    :root:is([data-palette="oat-stone"], [data-palette="warm-graphite"]) :is(.chart-scroll, .table-scroll)::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+
+    :root:is([data-palette="oat-stone"], [data-palette="warm-graphite"]) :is(.chart-scroll, .table-scroll)::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+    }
+
+    :root:is([data-palette="oat-stone"], [data-palette="warm-graphite"]) :is(.chart-scroll, .table-scroll)::-webkit-scrollbar-track {
+      background: var(--scrollbar-track);
+    }
+  }
+
+  @media (forced-colors: active) {
+    :root:is([data-palette="oat-stone"], [data-palette="warm-graphite"]) {
+      accent-color: auto;
+      scrollbar-color: auto;
+    }
+  }
+}
+
+@layer components {
+  :root:is([data-palette="oat-stone"], [data-palette="warm-graphite"]) .kpi--primary .kpi__value {
+    color: var(--accent-hero);
+    font-variant-numeric: tabular-nums;
+  }
+}

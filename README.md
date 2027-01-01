@@ -16,7 +16,10 @@
 | [Ash Marble 可选主题](docs/ASH_MARBLE.md) | 苍白／苍灰配色、石纹适用范围、矿物蓝 KPI 强调 |
 | [ash-marble.json](tokens/ash-marble.json) | 可选配色及材质 Token overlay |
 | [Ash Marble CSS 示例](examples/ash-marble.css) | 接入项目时可移植的 CSS recipe 与纹理素材 |
-| [离线主题预览](examples/ash-marble-demo.html) | 固定演示数据、Warm Linen／Ash Marble／Sage（旧版）与双主题切换及精确值表格 |
+| [燕麦暖石与石墨暖灰](docs/MID_TONES.md) | 源自 Hermes WebUI 的中明度浅色与深色预设 |
+| [mid-tones.json](tokens/mid-tones.json) | 中明度主题的界面、状态、阅读与图表 token |
+| [中明度 CSS 示例](examples/mid-tones.css) | 可移植的主题层与浏览器颜色方案设置 |
+| [离线主题预览](examples/ash-marble-demo.html) | 五套配色切换、固定演示数据及精确值表格 |
 | [Ash Marble 审查记录](docs/audits/AUDIT-0001-ash-marble-2026-10-09.md) | 对照全部 15 节范式的发现、修正、验证证据与未测边界 |
 | [现代 Web 平台升级记录](docs/audits/AUDIT-0002-modern-web-guidance-2026-11-13.md) | 对照 `modern-web-guidance` 完成的排版缩放、暗色降级、工具栏、容器查询与验证 |
 | [图表与柱状条配色审查记录](docs/audits/AUDIT-0003-chart-palette-alignment-2026-11-15.md) | 苍白／苍灰双色调下柱状图、分类横条与连续色阶的对比度与色调对齐 |
@@ -42,16 +45,18 @@
 明确区分规范要求、已实现行为和未验证能力；不得把本仓库当成已完成的 UI 实现。
 ```
 
-## 推荐主题：Warm Linen（1.2）与可选主题：Ash Marble（1.1）
+## 主题选择
 
 **新项目默认推荐 [Warm Linen](docs/WARM_LINEN.md)**：采用柔光暖纸画布（`#efede7`）、去纯白暖ivory卡片（`#f7f6f2`）、沉底暖石（`#e6e4dc`）与 ≤10% 鼠尾草绿角色色（`#2d583e` / `#336447`），同时补齐 AA 达标的状态文字色、高对比滚动条与重新校准的暖纸图表色板。原 `1.0.0` 全画布豆沙绿（`#c3ccb6`）已淘汰，仅保留在 `tokens/design-tokens.json` 中供存量项目兼容。
 
 若项目需要更冷、更苍白的灰白界面，仍可按 [Ash Marble](docs/ASH_MARBLE.md) 使用 `pale`（苍白）或 `gray`（苍灰）浅色调；大卡片可按需叠加低对比大理石纹理，按钮和输入框始终无纹理。单个主要 KPI 可用对应主题的强调色强化层级，不能把强调色当作成功／异常状态。字体仍以 Space Grotesk + Noto Sans SC 为准，仓库不分发字体文件。
 
-[离线示例](examples/ash-marble-demo.html) 默认以 Warm Linen 启动，演示 Warm Linen / Ash Marble / Sage（旧版）配色、自动/浅色/深色、两种 Ash 浅色调和纹理切换；附精确值表格与明确的模拟数据口径。示例不加载字体文件，使用本机 fallback；不代表来源应用已实现全部示例特性。命令行验证方法和实测边界见 [Warm Linen 规范](docs/WARM_LINEN.md#6-验证与边界)与[Ash Marble 规范](docs/ASH_MARBLE.md#7-验证与接入验收)。
+偏好中明度时，可选 **Oat Stone（燕麦暖石）** 的 `#bdb6ab` 暖石浅色画布，或 **Warm Graphite（石墨暖灰）** 的 `#4c4a46` 石墨深色画布。两套预设各自固定浅色或深色，都有独立校准的看板图表色板。接入方法与实测边界见[中明度预设](docs/MID_TONES.md)。
+
+[离线示例](examples/ash-marble-demo.html) 默认使用 Warm Linen，展示五套配色、标准主题的自动/浅色/深色模式、两种 Ash 浅色调和纹理切换。图表附精确值表格与模拟数据口径，字体使用本机 fallback。标准主题的验证方法见 [Warm Linen 规范](docs/WARM_LINEN.md#6-验证与边界)与 [Ash Marble 规范](docs/ASH_MARBLE.md#7-验证与接入验收)。
 
 ## 范围
 
 本仓库交付**规范、配置参考与独立演示源码**，不包含生产应用、通用组件库、字体二进制、实时数据、原始快照或来源项目的完整文档副本。没有新增前端框架、图表库或构建依赖；字体接入时由项目自行检查许可并本地托管。静态验证仅需 Python 标准库；可选无头浏览器测试需要开发环境已有的 Python Playwright 与 Chromium，不属于应用运行依赖。
 
-通用版本：`1.2.0`（新增推荐默认 Warm Linen 并淘汰原全鼠尾草背景 `#c3ccb6`；`1.0.0` 基线 JSON 除版本号外保持不变）。提取基线及内容指纹见[来源说明](docs/EXTRACTION_NOTES.md)。
+`1.3.0` 新增燕麦暖石和石墨暖灰。提取基线及内容指纹见[来源说明](docs/EXTRACTION_NOTES.md)。
