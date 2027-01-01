@@ -1,6 +1,6 @@
 # Sage 通用设计范式
 
-> 版本：1.2.0（新增推荐默认 **Warm Linen** 浅色预设并淘汰原全画布豆沙绿 `#c3ccb6`；`tokens/design-tokens.json` `1.0.0` 历史基线除版本号外保持不变）。依据两份项目设计文档提取并吸收 `hermes-webui` 演进结论，不是宣称已有通用组件实现。
+> `1.3.0` 加入[燕麦暖石与石墨暖灰](MID_TONES.md)。本参考规范源自两份项目设计文档与 `hermes-webui` 的配色实践。
 >
 > **核心**：跨项目维持的设计语言。**默认**：可覆盖的起点，变更需说明。**可选**：按需求接入，不要求所有页面具备。**适配**：必须由业务项目确定。
 >
@@ -125,6 +125,10 @@ font-family: "Space Mono", "Noto Sans SC", "Noto Sans CJK SC",
 作为 **可选 preset**，Ash Marble 使用独立的 [配色与材质 token](../tokens/ash-marble.json)、[使用规范](ASH_MARBLE.md) 和 [CSS 接入示例](../examples/ash-marble.css)。保留现有 Sage light/dark 值，不改 `auto → light → dark` 模式循环。Ash 有 `pale`（默认）和 `gray` 两种浅色调；浅色大卡片默认可用石纹，深色仍用已有 Sage dark 并禁用石纹。
 
 以 `#345F78` 矿物蓝强调每个指标区 **至多一个** 核心 KPI；其余大数继续使用 `ink-1`，避免把彩色误读为状态。淡灰石纹仅准用于**大型分析／趋势／洞察／活动卡片**，严禁覆盖画布、按钮、输入框、Seg、Tooltip、Dialog 或表格单元。石纹只是可选装饰层，不改变语义和布局。默认英文／数字依然使用 **Space Grotesk**。详见扩展文档的验收规则。
+
+### 可选中明度主题
+
+[中明度预设](MID_TONES.md)包括暖石浅色的燕麦暖石和石墨深色的石墨暖灰。两个预设均需显式选择，标准模式依照 `auto → light → dark → auto` 解析。使用对应的[配色 token](../tokens/mid-tones.json)和 [CSS 配方](../examples/mid-tones.css)设置表面、松绿角色色、状态文字和看板图表色。
 
 ### 数据色与状态色
 

@@ -91,7 +91,7 @@
 | 未校准 `s1..s5` / `other` | 使用 `warm-linen.json` 的 `dataColors.light` / `dark` |
 | 硬编码 `oklch()` 无回退 | 以 `hex`/`rgba` 为权威值，禁止与中性色做 `color-mix(in oklch, ...)` |
 
-如需临时对比或维持存量项目不变，保留 `data-palette="sage"` 即可；如需更冷的灰白与可选大卡片石纹，见 [ASH_MARBLE.md](ASH_MARBLE.md)。
+如需临时对比或维持存量项目不变，保留 `data-palette="sage"` 即可；如需更冷的灰白与可选大卡片石纹，见 [ASH_MARBLE.md](ASH_MARBLE.md)。燕麦暖石与石墨暖灰提供可显式选择的中明度暖色方案，见[中明度预设](MID_TONES.md)。
 
 ## 6. 验证与边界
 

@@ -5,13 +5,17 @@
   const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
   const forcedColors = window.matchMedia("(forced-colors: active)");
   const choices = {
-    palette: ["warm-linen", "ash-marble", "sage"],
+    palette: ["warm-linen", "ash-marble", "oat-stone", "warm-graphite", "sage"],
     mode: ["auto", "light", "dark"],
     tone: ["pale", "gray"],
     material: ["marble", "flat"]
   };
   const defaults = { palette: "warm-linen", mode: "auto", tone: "pale", material: "marble" };
-  const labels = { "warm-linen": "Warm Linen", sage: "Sage（旧版）", "ash-marble": "Ash Marble", auto: "自动", light: "浅色", dark: "深色", pale: "苍白", gray: "苍灰", marble: "石纹", flat: "纯色" };
+  const fixedSchemes = { "oat-stone": "light", "warm-graphite": "dark" };
+  const labels = {
+    "warm-linen": "Warm Linen", "ash-marble": "Ash Marble", "oat-stone": "燕麦暖石", "warm-graphite": "石墨暖灰", sage: "Sage（旧版）",
+    auto: "自动", light: "浅色", dark: "深色", pale: "苍白", gray: "苍灰", marble: "石纹", flat: "纯色"
+  };
   const key = dimension => "sage-ash-marble-demo:" + dimension;
   let storageAvailable = true;
   const state = {};
@@ -27,21 +31,21 @@
   loadStoredState();
 
   let ready = false;
-  const resolveMode = () => state.mode === "auto" ? (systemTheme.matches ? "dark" : "light") : state.mode;
-
-  function syncColorSchemeMeta() {
+  function syncColorSchemeMeta(mode) {
     const meta = document.querySelector('meta[name="color-scheme"]');
-    if (meta) meta.content = state.mode === "auto" ? "light dark" : state.mode;
+    if (meta) meta.content = mode === "auto" ? "light dark" : mode;
   }
 
   function applyDisplay() {
-    const resolved = resolveMode();
+    const fixedScheme = fixedSchemes[state.palette];
+    const mode = fixedScheme || state.mode;
+    const resolved = mode === "auto" ? (systemTheme.matches ? "dark" : "light") : mode;
     root.dataset.palette = state.palette;
     root.dataset.themeMode = state.mode;
     root.dataset.resolvedTheme = resolved;
     root.dataset.ashTone = state.tone;
     root.dataset.ashMaterial = state.material;
-    syncColorSchemeMeta();
+    syncColorSchemeMeta(mode);
     if (!ready) return;
     const activeAsh = state.palette === "ash-marble" && resolved === "light" && !forcedColors.matches;
     for (const dimension of ["palette", "tone", "material"]) {
@@ -54,23 +58,27 @@
     }
     const modeButton = document.getElementById("theme-mode");
     modeButton.disabled = false;
-    modeButton.setAttribute("aria-disabled", "false");
-    const next = choices.mode[(choices.mode.indexOf(state.mode) + 1) % choices.mode.length];
-    modeButton.textContent = "主题：" + labels[state.mode];
-    modeButton.setAttribute("aria-label", "主题模式：" + labels[state.mode] + "，当前" + labels[resolved] + "；切换为" + labels[next]);
-    let detail;
-    if (forcedColors.matches) {
-      detail = "强制颜色模式，浅色调和石纹停用";
-    } else if (activeAsh) {
-      detail = labels[state.tone] + " · " + labels[state.material];
-    } else if (state.palette === "warm-linen") {
-      detail = resolved === "dark" ? "近黑画布 + 鼠尾草暗色角色色，石纹禁用" : "柔光暖纸 + ≤10% 鼠尾草角色色，石纹禁用";
-    } else if (resolved === "dark") {
-      detail = "沿用 Sage 深色，石纹禁用";
+    modeButton.setAttribute("aria-disabled", String(Boolean(fixedScheme)));
+    const modeLabel = fixedScheme ? "固定" + labels[resolved] : labels[state.mode];
+    modeButton.textContent = "主题：" + modeLabel;
+    if (fixedScheme) {
+      modeButton.setAttribute("aria-label", labels[state.palette] + "主题固定为" + labels[resolved]);
     } else {
-      detail = "旧版豆沙绿浅色（已淘汰，仅保留兼容），石纹禁用";
+      const next = choices.mode[(choices.mode.indexOf(state.mode) + 1) % choices.mode.length];
+      modeButton.setAttribute("aria-label", "主题模式：" + modeLabel + "，当前" + labels[resolved] + "；切换为" + labels[next]);
     }
-    document.getElementById("display-status").textContent = labels[state.palette] + " · " + labels[state.mode] + "（" + labels[resolved] + "） · " + detail + (storageAvailable ? "" : " · 存储不可用，仅当前页面生效");
+    const status = [labels[state.palette], fixedScheme ? modeLabel : modeLabel + "（" + labels[resolved] + "）"];
+    if (forcedColors.matches) {
+      status.push("强制颜色模式，浅色调和石纹停用");
+    } else if (activeAsh) {
+      status.push(labels[state.tone], labels[state.material]);
+    } else if (state.palette === "warm-linen") {
+      status.push(resolved === "dark" ? "近黑画布 + 鼠尾草暗色角色色，石纹禁用" : "柔光暖纸 + ≤10% 鼠尾草角色色，石纹禁用");
+    } else if (!fixedScheme) {
+      status.push(resolved === "dark" ? "沿用 Sage 深色，石纹禁用" : "旧版豆沙绿浅色（已淘汰，仅保留兼容），石纹禁用");
+    }
+    if (!storageAvailable) status.push("存储不可用，仅当前页面生效");
+    document.getElementById("display-status").textContent = status.join(" · ");
   }
 
   function select(dimension, value) {
@@ -85,7 +93,7 @@
 
   // Synchronous initial resolution, before CSS: avoid a wrong initial theme.
   applyDisplay();
-  systemTheme.addEventListener("change", () => { if (state.mode === "auto") applyDisplay(); });
+  systemTheme.addEventListener("change", () => { if (state.mode === "auto" && !fixedSchemes[state.palette]) applyDisplay(); });
   forcedColors.addEventListener("change", applyDisplay);
   window.addEventListener("storage", event => {
     if (!event.key || event.key.startsWith("sage-ash-marble-demo:")) {

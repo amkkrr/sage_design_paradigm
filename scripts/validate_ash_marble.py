@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the optional Ash Marble reference with Python's standard library.
+"""Validate the Sage palette references with Python's standard library.
 
 Usage: python3 scripts/validate_ash_marble.py [repo] [--baseline-ref REF]
 The baseline defaults to the original v1.0.0 commit; git is used only locally.
@@ -91,12 +91,82 @@ def markdown_slug(heading: str) -> str:
     return heading.replace(" ", "-")
 
 
+def validate_mid_tones(repo: Path, mid: dict, cycle: list[str]) -> None:
+    require(mid["themeCompatibility"]["existingCycle"] == cycle, "Mid-tone theme cycle drift")
+    schemes = {"oat-stone": "light", "warm-graphite": "dark"}
+    require(mid["palettes"].keys() == schemes.keys(), "Unexpected mid-tone preset IDs")
+    css = (repo / "examples/mid-tones.css").read_text(encoding="utf-8")
+    for name, scheme in schemes.items():
+        preset = mid["palettes"][name]
+        colors, data = preset["colors"], preset["dataColors"]
+        reading, floating = preset["readingAccents"], preset["floatingChrome"]
+        selector = f':root[data-palette="{name}"]'
+        require(preset["colorScheme"] == scheme, f"{name} JSON color-scheme mismatch")
+        require(re.search(re.escape(selector) + rf"\s*\{{\s*color-scheme: {scheme};", css) is not None,
+                f"{name} CSS color-scheme mismatch")
+        values = css_values(css, selector)
+        series = ["s1", "s2", "s3", "s4", "s5", "other"]
+        expected = colors | {key: data[key] for key in series} | {
+            "data-prior-period": data["priorPeriod"],
+            "data-prior-border": data["priorBorder"],
+            "data-current-period": data["currentPeriod"],
+            "edge-hi": floating["edgeHighlight"],
+            "glass-mix": f'{floating["glassMixPercent"]}%',
+        }
+        for key, color in reading["inlineCode"].items():
+            expected[f"inline-code-{key}"] = color
+        for key, color in reading["syntax"].items():
+            expected[f"code-{key}"] = color
+        for ramp in ["seq", "heat"]:
+            steps = data[ramp]
+            require(len(steps) == 8 and steps[0] == colors["surface-2"], f"{name}.{ramp} length or zero slot mismatch")
+            lightness = [luminance(color) for color in steps]
+            ordered = sorted(set(lightness), reverse=scheme == "light")
+            require(lightness == ordered, f"{name}.{ramp} must be strictly monotonic")
+            require(min(contrast(steps[5], bg) for bg in (colors["surface-1"], steps[1])) >= 3,
+                    f"{name}.{ramp} meter contrast < 3:1")
+            expected.update({f"{ramp}-{index}": color for index, color in enumerate(steps)})
+        for key, value in expected.items():
+            require(normalize(values.get(key, "")) == normalize(value), f"{name}.{key} CSS/token mismatch")
+
+        content = ["page", "surface-1", "surface-2"]
+        ink = ["ink-1", "ink-2", "ink-3"]
+        status_text = ["good-text", "warning-text", "critical-text", "running", "advisory-text"]
+        pairs = [
+            (key, bg, 4.5) for key in ink + status_text for bg in content
+        ] + [
+            (key, "popover", 4.5) for key in ink
+        ] + [
+            (key, "accent", 4.5) for key in ["ink-1", "ink-2"]
+        ] + [
+            (key, bg, 3) for key in ["good", "warning", "critical", "advisory", "scrollbar-thumb"] for bg in content
+        ] + [
+            ("focus", bg, 3) for bg in content + ["popover", "accent"]
+        ] + [
+            ("primary", "page", 4.5), ("primary-foreground", "primary", 4.5),
+            ("role-tint-fg", "role-tint", 4.5), ("critical-foreground", "critical", 4.5),
+        ]
+        for text, bg, threshold in pairs:
+            require(contrast(colors[text], colors[bg]) >= threshold, f"{name}.{text} on {bg} < {threshold}:1")
+        for key, color in reading["inlineCode"].items():
+            require(min(contrast(color, colors[bg]) for bg in content) >= 4.5, f"{name} inline code {key} < 4.5:1")
+        for key, color in reading["syntax"].items():
+            require(contrast(color, colors["surface-2"]) >= 4.5, f"{name} code syntax {key} < 4.5:1")
+        min_bar = min(contrast(data[key], colors[bg]) for key in series for bg in ("surface-1", "surface-2"))
+        require(min_bar >= 3, f"{name} chart series < 3:1")
+        require(contrast(colors["surface-1"], data["priorBorder"]) >= 3, f"{name} prior outline vs card < 3:1")
+        require(contrast(data["priorPeriod"], data["priorBorder"]) >= 3, f"{name} prior outline vs fill < 3:1")
+        require(contrast(data["priorPeriod"], data["currentPeriod"]) >= 3, f"{name} current vs prior fill < 3:1")
+        print(f"PASS: {name} fixed scheme, CSS/tokens, type/focus/scrollbar and charts; min bar/track {min_bar:.3f}:1")
+
+
 def validate(repo: Path, baseline_ref: str) -> None:
     base_path = repo / "tokens/design-tokens.json"
     basic = json.loads(base_path.read_text(encoding="utf-8"))
     ash = json.loads((repo / "tokens/ash-marble.json").read_text(encoding="utf-8"))
     warm = json.loads((repo / "tokens/warm-linen.json").read_text(encoding="utf-8"))
-    require(basic["version"] == ash["version"] == warm["version"] == "1.2.0", "Version mismatch")
+    mid = json.loads((repo / "tokens/mid-tones.json").read_text(encoding="utf-8"))
+    require(basic["version"] == ash["version"] == warm["version"] == mid["version"], "Version mismatch")
     result = subprocess.run(["git", "-C", str(repo), "show", baseline_ref + ":tokens/design-tokens.json"], capture_output=True, text=True)
     require(result.returncode == 0, "Original baseline commit unavailable; use a full clone or --baseline-ref with the original v1.0.0 ref")
     original = json.loads(result.stdout)
@@ -109,6 +179,7 @@ def validate(repo: Path, baseline_ref: str) -> None:
     require(ash["themeCompatibility"]["existingCycle"] == basic["theme"]["cycle"], "Theme cycle drift")
     require(ash["themeCompatibility"]["applyTonesWhenResolvedMode"] == "light", "Ash must be light-only")
     print("PASS: complete v1.0.0 baseline unchanged except version; mode/tone/material contracts")
+    validate_mid_tones(repo, mid, basic["theme"]["cycle"])
 
     css = (repo / "examples/ash-marble.css").read_text(encoding="utf-8")
     host = (repo / "examples/ash-marble-demo.css").read_text(encoding="utf-8")
@@ -316,6 +387,10 @@ def validate(repo: Path, baseline_ref: str) -> None:
     require("演示数据" in html and "fallback" in html and "scope=\"col\"" in html, "Demo evidence/data/table boundary missing")
     require('<meta name="text-scale" content="scale">' in html and '<meta name="color-scheme" content="light dark">' in html, "Missing text-scale or color-scheme meta tag")
     require('data-palette="warm-linen"' in html and 'href="warm-linen.css"' in html, "Demo must default to warm-linen and link warm-linen.css")
+    require(f'v{basic["version"]}' in html, "Demo version mismatch")
+    require('href="mid-tones.css"' in html, "Demo missing mid-tones.css")
+    palette_buttons = {button.get("data-palette-choice") for button in markup.buttons}
+    require(mid["palettes"].keys() <= palette_buttons, "Demo missing mid-tone palette buttons")
     require('role="toolbar"' in html and 'focusgroup="toolbar wrap"' in html, "Missing composite toolbar semantics")
     paradigm = (repo / "docs/DESIGN_PARADIGM.md").read_text(encoding="utf-8")
     require(re.findall(r"^## (\d+)\.", paradigm, re.M) == [str(i) for i in range(1, 16)], "Baseline 15-section coverage changed")
